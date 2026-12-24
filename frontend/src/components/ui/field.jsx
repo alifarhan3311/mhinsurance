@@ -44,7 +44,7 @@ export function FieldMessages({ hint, hintId, error, errorId }) {
 
 export function FieldShell({ label, controlId, className, children, ...messages }) {
   return (
-    <div className={clsx('grid gap-2', className)}>
+    <div className={clsx('grid content-start gap-2', className)}>
       <label htmlFor={controlId} className="font-medium">
         {label}
       </label>

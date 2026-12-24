@@ -39,7 +39,7 @@ export default function Hero() {
           sizes="(min-width: 1024px) 42vw, 100vw"
           className="aspect-[4/5] rounded-panel lg:aspect-auto lg:h-full lg:min-h-[36rem] lg:rounded-r-none"
         />
-        <div className="absolute inset-x-4 bottom-4 rounded-card border border-white/50 bg-cream/85 p-5 backdrop-blur-md sm:right-auto sm:w-80 lg:-left-16 lg:bottom-10">
+        <div className="absolute inset-x-4 bottom-4 rounded-card border border-white/50 bg-cream/85 p-5 backdrop-blur-md sm:right-auto sm:w-80 lg:bottom-10 xl:-left-16">
           <p className="font-display text-xl">{callUs}</p>
           <PhoneLinks className="mt-2" />
           <OfficeHours className="mt-3 border-t border-ink/15 pt-3 text-sm" />

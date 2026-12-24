@@ -47,7 +47,7 @@ export function OfficeHours({ className }) {
   return (
     <dl className={clsx('grid gap-1', className)}>
       {hours.map(({ days, time }) => (
-        <div key={days} className="flex flex-wrap justify-between gap-x-6">
+        <div key={days} className="flex flex-wrap justify-between gap-x-3">
           <dt>{days}</dt>
           <dd className="tabular-nums">{time}</dd>
         </div>

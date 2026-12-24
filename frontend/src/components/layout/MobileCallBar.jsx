@@ -16,15 +16,15 @@ export default function MobileCallBar() {
         {weekdays.days}, {weekdays.time}
       </p>
       <div className="grid grid-cols-3 gap-2">
-        <Button href={`tel:${COMPANY.phones[0].tel}`} variant="secondary" className="px-2">
+        <Button href={`tel:${COMPANY.phones[0].tel}`} variant="secondary" className="gap-1.5 whitespace-nowrap px-1">
           <Phone aria-hidden="true" className="size-4" />
           {UI.callNow}
         </Button>
-        <Button href={`mailto:${COMPANY.email}`} variant="secondary" className="px-2">
+        <Button href={`mailto:${COMPANY.email}`} variant="secondary" className="gap-1.5 whitespace-nowrap px-1">
           <Mail aria-hidden="true" className="size-4" />
           {UI.email}
         </Button>
-        <Button to={QUOTE_LINK.to} className="px-2">
+        <Button to={QUOTE_LINK.to} className="gap-1.5 whitespace-nowrap px-1">
           {UI.getQuote}
         </Button>
       </div>
