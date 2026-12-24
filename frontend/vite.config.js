@@ -32,15 +32,19 @@ async function getArticlePaths(apiUrl) {
   }
 }
 
-function sitemap(siteUrl, apiUrl) {
+/** Fills in the site address and writes sitemap.xml and robots.txt. */
+function seoFiles(siteUrl, apiUrl) {
   let outDir;
+  let isBuild;
   return {
-    name: 'mh-sitemap',
-    apply: 'build',
+    name: 'mh-seo',
+    transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl),
     configResolved(config) {
       outDir = config.build.outDir;
+      isBuild = config.command === 'build';
     },
     async closeBundle() {
+      if (!isBuild) return;
       const robots = ['User-agent: *', 'Disallow: /admin'];
       if (siteUrl) {
         const paths = [
@@ -67,7 +71,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl = env.VITE_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : '');
 
   return {
-    plugins: [react(), sitemap(siteUrl, env.VITE_API_URL)],
+    plugins: [react(), seoFiles(siteUrl, env.VITE_API_URL)],
     define: { __SITE_URL__: JSON.stringify(siteUrl) },
     server: { port: 5173 },
   };

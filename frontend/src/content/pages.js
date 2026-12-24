@@ -73,15 +73,3 @@ export const NOT_FOUND = {
     { label: 'See all services', to: '/services', variant: 'secondary' },
   ],
 };
-
-export const ADMIN_PAGES = {
-  login: 'Log in',
-  dashboard: 'Dashboard',
-  leads: 'Leads',
-  lead: 'Lead details',
-  quotes: 'Quotes',
-  appointments: 'Appointments',
-  articles: 'Articles',
-  settings: 'Settings',
-  notFound: 'Page not found',
-};
