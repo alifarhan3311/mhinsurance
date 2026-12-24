@@ -57,13 +57,13 @@ export default function ServiceDeck() {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(20,18,14,0.35),rgba(20,18,14,0.05)_35%,rgba(20,18,14,0.88)_78%)]"
+                  className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(8,29,51,0.35),rgba(8,29,51,0.05)_35%,rgba(8,29,51,0.88)_78%)]"
                 />
                 <span className="flex items-center justify-between">
                   <span className="grid size-11 place-items-center rounded-full bg-white text-ink">
                     <ServiceIcon slug={slug} className="size-5" />
                   </span>
-                  <span className="grid size-11 place-items-center rounded-full bg-amber text-ink">
+                  <span className="grid size-11 place-items-center rounded-full bg-mint text-ink">
                     <ArrowUpRight
                       aria-hidden="true"
                       className="size-5 transition-transform duration-300 ease-reveal group-hover:rotate-45"

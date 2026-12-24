@@ -10,7 +10,7 @@ export default function OfficeMap({ className }) {
         src={MAP_EMBED_URL}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="h-96 w-full rounded-panel border border-ink/10 bg-bone lg:h-[28rem]"
+        className="h-96 w-full rounded-panel border border-ink/10 bg-mist lg:h-[28rem]"
       />
       <Button href={MAPS_URL} target="_blank" rel="noreferrer" variant="secondary" className="mt-4">
         {ABOUT.directions}

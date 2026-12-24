@@ -31,7 +31,7 @@ export default function DashboardPage() {
             <div className="grid gap-4 xl:grid-cols-2">
               <Panel title={text.thisWeek}>
                 <p className="font-medium text-5xl">{weeks.thisWeek}</p>
-                <p className="mt-1 text-stone-600">{text.lastWeek(weeks.lastWeek)}</p>
+                <p className="mt-1 text-slate-600">{text.lastWeek(weeks.lastWeek)}</p>
               </Panel>
               <Panel title={text.byStatus}>
                 <ul className="flex flex-wrap gap-x-8 gap-y-4">
@@ -39,7 +39,7 @@ export default function DashboardPage() {
                     <li key={status}>
                       <Link to={`/admin/leads?status=${status}`} className="group">
                         <span className="block font-medium text-3xl">{count}</span>
-                        <span className="text-stone-600 group-hover:underline">
+                        <span className="text-slate-600 group-hover:underline">
                           {ADMIN.statuses[status]}
                         </span>
                       </Link>
@@ -48,7 +48,7 @@ export default function DashboardPage() {
                 </ul>
               </Panel>
               <Panel title={text.recent}>
-                {recent.length === 0 && <p className="text-stone-600">{text.empty}</p>}
+                {recent.length === 0 && <p className="text-slate-600">{text.empty}</p>}
                 <ul className="divide-y divide-ink/10">
                   {recent.map((lead) => (
                     <li key={lead._id}>
@@ -60,7 +60,7 @@ export default function DashboardPage() {
                           {lead.firstName} {lead.lastName}
                         </span>
                         <Tag kind={lead.status}>{ADMIN.statuses[lead.status]}</Tag>
-                        <span className="ml-auto text-sm text-stone-600">
+                        <span className="ml-auto text-sm text-slate-600">
                           {formatDateTime(lead.createdAt)}
                         </span>
                       </Link>
@@ -74,7 +74,7 @@ export default function DashboardPage() {
                 )}
               </Panel>
               <Panel title={text.topServices}>
-                {byService.length === 0 && <p className="text-stone-600">{text.empty}</p>}
+                {byService.length === 0 && <p className="text-slate-600">{text.empty}</p>}
                 <ul className="grid gap-3">
                   {byService.map(({ service, count }) => (
                     <li key={service}>

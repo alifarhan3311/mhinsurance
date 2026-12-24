@@ -119,7 +119,7 @@ export default function LeadsPage({ title, basePath, type }) {
       <Loaded request={request}>
         {({ items, total, pages }) => (
           <>
-            <div className="mb-3 flex items-center gap-4 text-stone-600">
+            <div className="mb-3 flex items-center gap-4 text-slate-600">
               <p role="status">{total ? text.count(total) : text.empty}</p>
               {params.size > 0 && (
                 <button
@@ -171,7 +171,7 @@ export default function LeadsPage({ title, basePath, type }) {
                       <tr
                         key={lead._id}
                         onClick={() => navigate(leadPath(lead._id))}
-                        className="cursor-pointer hover:bg-bone"
+                        className="cursor-pointer hover:bg-mist"
                       >
                         <td className={td}>
                           <Link
@@ -181,7 +181,7 @@ export default function LeadsPage({ title, basePath, type }) {
                           >
                             {lead.firstName} {lead.lastName}
                           </Link>
-                          <p className="text-sm text-stone-600">{lead.phone || lead.email}</p>
+                          <p className="text-sm text-slate-600">{lead.phone || lead.email}</p>
                         </td>
                         <td className={`${td} text-sm`}>
                           {lead.services

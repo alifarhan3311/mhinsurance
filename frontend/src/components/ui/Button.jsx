@@ -5,9 +5,9 @@ import clsx from 'clsx';
 
 const VARIANTS = {
   primary: 'bg-ink text-white hover:bg-ink-500',
-  accent: 'bg-amber text-ink hover:bg-amber-600',
+  accent: 'bg-mint text-ink hover:bg-mint-600',
   secondary: 'border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-white',
-  inverse: 'bg-white text-ink hover:bg-bone',
+  inverse: 'bg-white text-ink hover:bg-mist',
   outline: 'border border-white/50 text-white hover:border-white hover:bg-white hover:text-ink',
   ghost: 'text-ink hover:bg-ink/5',
 };

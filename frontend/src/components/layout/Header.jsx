@@ -48,7 +48,7 @@ export default function Header() {
   }, []);
 
   const pill = clsx(
-    'inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-medium transition-colors duration-300 xl:px-4',
+    'inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-medium transition-colors duration-300 xl:px-4 xl:text-base',
     overPhoto
       ? 'border-white/45 text-white hover:bg-white hover:text-ink'
       : 'border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white',
@@ -77,7 +77,7 @@ export default function Header() {
                     {({ isActive }) => (
                       <>
                         {isActive && (
-                          <span aria-hidden="true" className="mr-2 size-1.5 rounded-full bg-amber" />
+                          <span aria-hidden="true" className="mr-2 size-1.5 rounded-full bg-mint" />
                         )}
                         {item.label}
                       </>
@@ -94,7 +94,7 @@ export default function Header() {
             <Phone aria-hidden="true" className="mr-2 size-3.5" />
             {phone.display}
           </a>
-          <Button to={QUOTE_LINK.to} arrow className="!min-h-10 !pr-1">
+          <Button to={QUOTE_LINK.to} variant="accent" arrow className="!min-h-10 !pr-1">
             {QUOTE_LINK.label}
           </Button>
         </div>

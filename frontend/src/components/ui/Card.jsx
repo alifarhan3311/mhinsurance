@@ -2,8 +2,8 @@ import clsx from 'clsx';
 
 const TONES = {
   white: 'border-ink/10 bg-white',
-  cream: 'border-ink/10 bg-bone',
-  brand: 'border-ink/10 bg-bone',
+  cream: 'border-ink/10 bg-mist',
+  brand: 'border-ink/10 bg-mist',
   ink: 'on-ink border-ink bg-ink text-white',
 };
 

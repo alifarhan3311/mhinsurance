@@ -20,7 +20,7 @@ export default function ArticlesPage() {
       <Loaded request={request}>
         {({ items }) =>
           items.length === 0 ? (
-            <p className="text-stone-600">{text.empty}</p>
+            <p className="text-slate-600">{text.empty}</p>
           ) : (
             <div className={`${panel} overflow-x-auto`}>
               <table className="w-full min-w-[40rem] border-collapse">

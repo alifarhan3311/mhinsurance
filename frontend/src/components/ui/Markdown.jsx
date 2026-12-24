@@ -9,7 +9,7 @@ const COMPONENTS = {
   ul: ({ children }) => <ul className="my-5 list-disc space-y-2 pl-6">{children}</ul>,
   ol: ({ children }) => <ol className="my-5 list-decimal space-y-2 pl-6">{children}</ol>,
   a: ({ children, href }) => (
-    <a href={href} className="text-ink underline underline-offset-4 hover:text-stone-600">
+    <a href={href} className="text-ink underline underline-offset-4 hover:text-slate-600">
       {children}
     </a>
   ),

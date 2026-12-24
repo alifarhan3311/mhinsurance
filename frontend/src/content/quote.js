@@ -5,6 +5,12 @@ export const QUOTE = {
   submit: 'Send my request',
   resumed: 'We kept your earlier answers.',
   startOver: 'Start over',
+  chosen: 'You asked about',
+  unsure: {
+    text: 'Not sure what you need?',
+    label: 'Book a Consultation',
+    to: '/contact#book',
+  },
   steps: {
     services: {
       title: 'What do you need?',

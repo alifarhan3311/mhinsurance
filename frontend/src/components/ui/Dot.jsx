@@ -1,4 +1,4 @@
-/** The amber full stop that closes headings. */
+/** The mint full stop that closes headings. */
 export default function Dot() {
-  return <span className="text-amber">.</span>;
+  return <span className="text-mint">.</span>;
 }

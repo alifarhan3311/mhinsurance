@@ -39,14 +39,14 @@ function AppointmentRow({ appointment, onUpdate, busy }) {
     <li className="flex flex-wrap items-start gap-x-6 gap-y-3 p-4">
       <div className="w-36">
         <p className="font-medium">{formatDay(requestedAt)}</p>
-        <p className="tabular-nums text-stone-600">{formatTime(requestedAt)}</p>
+        <p className="tabular-nums text-slate-600">{formatTime(requestedAt)}</p>
       </div>
       <div className="min-w-52 flex-1">
         <p className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{name}</span>
           <Tag kind={status}>{text.statuses[status]}</Tag>
         </p>
-        {service && <p className="text-stone-600">{getService(service)?.name}</p>}
+        {service && <p className="text-slate-600">{getService(service)?.name}</p>}
         <p className="flex flex-wrap gap-x-4 text-sm">
           {phone && (
             <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="underline underline-offset-4">
@@ -104,7 +104,7 @@ function Calendar({ month, items }) {
                   key={weekdayIndex}
                   className={clsx(
                     'h-28 border border-ink/10 p-2 align-top',
-                    !day && 'bg-bone',
+                    !day && 'bg-mist',
                   )}
                 >
                   {day && (
@@ -126,10 +126,10 @@ function Calendar({ month, items }) {
                         title={text.statuses[status]}
                         className={clsx(
                           'rounded px-1.5 py-0.5 text-sm',
-                          status === 'confirmed' && 'bg-bone',
-                          status === 'requested' && 'bg-amber/25',
+                          status === 'confirmed' && 'bg-mist',
+                          status === 'requested' && 'bg-mint/25',
                           status === 'completed' && 'bg-ink/5',
-                          status === 'cancelled' && 'text-stone-600 line-through',
+                          status === 'cancelled' && 'text-slate-600 line-through',
                         )}
                       >
                         <span className="tabular-nums">{formatTime(requestedAt)}</span> {name}
@@ -213,13 +213,13 @@ export default function AppointmentsPage() {
           {ADMIN.common.next}
         </Button>
       </div>
-      <p className="mb-4 text-sm text-stone-600">{text.note}</p>
+      <p className="mb-4 text-sm text-slate-600">{text.note}</p>
       <FormError>{error}</FormError>
 
       <Loaded request={request}>
         {({ items }) => {
           if (view === 'calendar') return <Calendar month={month} items={items} />;
-          if (!items.length) return <p className="text-stone-600">{text.empty}</p>;
+          if (!items.length) return <p className="text-slate-600">{text.empty}</p>;
           return (
             <ul className={`${panel} divide-y divide-ink/10`}>
               {items.map((appointment) => (

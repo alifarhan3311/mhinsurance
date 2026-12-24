@@ -60,7 +60,7 @@ export default function ServicesPage() {
           />
         </div>
 
-        <p role="status" className="mt-8 text-stone-600">
+        <p role="status" className="mt-8 text-slate-600">
           {results.length ? SERVICES_PAGE.count(results.length) : SERVICES_PAGE.empty}
         </p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

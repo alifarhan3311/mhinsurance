@@ -47,18 +47,18 @@ export default function CareersPage() {
                   {index + 1}
                 </span>
                 <h3 className="mt-4 text-heading">{title}</h3>
-                <p className="mt-2 text-stone-600">{body}</p>
+                <p className="mt-2 text-slate-600">{body}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-sm text-stone-600">{CAREERS.pathNote}</p>
+          <p className="mt-10 text-sm text-slate-600">{CAREERS.pathNote}</p>
         </Container>
       </Panel>
 
       <Container className="grid gap-16 py-section lg:grid-cols-2 lg:gap-24">
         <section>
           <SectionHeading title={CAREERS.trainingTitle} />
-          <FadeUp as="p" className="mt-6 max-w-[52ch] text-lead text-stone-600">
+          <FadeUp as="p" className="mt-6 max-w-[52ch] text-lead text-slate-600">
             {CAREERS.training}
           </FadeUp>
         </section>

@@ -1,23 +1,36 @@
+import { Link } from 'react-router-dom';
 import { CONSENT_TEXT, FORM, PROVINCES } from '../../content/forms.js';
 import { QUOTE, getDetailFields } from '../../content/quote.js';
 import { SERVICES } from '../../content/services.js';
 import { ConsentField, Honeypot, fieldProps } from '../../components/forms/parts.jsx';
-import { ChoiceGroup, Input, Select, Textarea } from '../../components/ui/index.js';
+import { ChoiceGroup, Input, Select, ServiceIcon, Textarea } from '../../components/ui/index.js';
 
-const { fields, steps } = QUOTE;
+const { fields, steps, unsure } = QUOTE;
 const toOptions = (labels) => labels.map((label) => ({ value: label, label }));
-const serviceOptions = SERVICES.map(({ slug, name }) => ({ value: slug, label: name }));
+const serviceOptions = SERVICES.map(({ slug, name }) => ({
+  value: slug,
+  label: name,
+  icon: <ServiceIcon slug={slug} className="ml-auto size-5 shrink-0 text-slate-600" />,
+}));
 
 function ServicesStep({ form }) {
   return (
-    <ChoiceGroup
-      type="checkbox"
-      legend={steps.services.title}
-      hideLegend
-      options={serviceOptions}
-      optionsClassName="sm:grid-cols-2"
-      {...fieldProps(form)('services')}
-    />
+    <>
+      <ChoiceGroup
+        type="checkbox"
+        legend={steps.services.title}
+        hideLegend
+        options={serviceOptions}
+        optionsClassName="sm:grid-cols-2"
+        {...fieldProps(form)('services')}
+      />
+      <p className="mt-6">
+        {unsure.text}{' '}
+        <Link to={unsure.to} className="font-medium underline underline-offset-4">
+          {unsure.label}
+        </Link>
+      </p>
+    </>
   );
 }
 

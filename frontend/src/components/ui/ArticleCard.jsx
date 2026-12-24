@@ -11,7 +11,7 @@ export default function ArticleCard({ article, headingLevel: Heading = 'h3' }) {
         sizes="(min-width: 1024px) 30vw, calc(100vw - 2.5rem)"
         className="aspect-[3/2] overflow-hidden rounded-card"
       />
-      <p className="mt-5 text-sm text-stone-600">
+      <p className="mt-5 text-sm text-slate-600">
         {article.category}, {RESOURCES.minutes(readingMinutes(article.body))}
       </p>
       <Heading className="mt-2 text-heading">
@@ -22,7 +22,7 @@ export default function ArticleCard({ article, headingLevel: Heading = 'h3' }) {
           {article.title}
         </Link>
       </Heading>
-      <p className="mt-2 text-stone-600">{article.excerpt}</p>
+      <p className="mt-2 text-slate-600">{article.excerpt}</p>
     </article>
   );
 }

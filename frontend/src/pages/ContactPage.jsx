@@ -49,7 +49,7 @@ export default function ContactPage() {
           </Detail>
           <Detail title={CONTACT.hours}>
             <OfficeHours />
-            <p className="mt-3 text-sm text-stone-600">{CONTACT.outsideHours}</p>
+            <p className="mt-3 text-sm text-slate-600">{CONTACT.outsideHours}</p>
           </Detail>
           <Detail title={CONTACT.social}>
             <InstagramLink />

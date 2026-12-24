@@ -5,7 +5,7 @@ import { Container, PlaceholderRibbon } from '../ui/index.js';
 
 // Neutral box where a carrier logo will go once its file is supplied.
 const PlaceholderLogo = ({ name }) => (
-  <div className="grid h-16 w-44 place-items-center rounded-control border border-dashed border-stone-600/50 text-sm text-stone-600">
+  <div className="grid h-16 w-44 place-items-center rounded-control border border-dashed border-slate-600/50 text-sm text-slate-600">
     {name}
   </div>
 );

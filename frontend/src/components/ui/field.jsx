@@ -21,15 +21,15 @@ export function useField({ id, hint, error }) {
 export const controlClasses = (error) =>
   clsx(
     'min-h-12 w-full rounded-control border bg-white px-4 text-base text-ink',
-    'transition-colors placeholder:text-stone-600 disabled:opacity-50',
-    error ? 'border-danger' : 'border-stone-600/80 hover:border-ink',
+    'transition-colors placeholder:text-slate-600 disabled:opacity-50',
+    error ? 'border-danger' : 'border-slate-600/80 hover:border-ink',
   );
 
 export function FieldMessages({ hint, hintId, error, errorId }) {
   return (
     <>
       {hint && (
-        <p id={hintId} className="text-sm text-stone-600">
+        <p id={hintId} className="text-sm text-slate-600">
           {hint}
         </p>
       )}
