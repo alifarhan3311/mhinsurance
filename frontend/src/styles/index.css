@@ -17,7 +17,8 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     @apply font-display;
     font-optical-sizing: auto;
     text-wrap: balance;
@@ -29,6 +30,10 @@
 
   .on-ink :focus-visible {
     @apply outline-gold-400;
+  }
+
+  .on-ink .off-ink :focus-visible {
+    @apply outline-brand;
   }
 
   ::selection {

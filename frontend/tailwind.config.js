@@ -39,8 +39,12 @@ export default {
           from: { opacity: '0', transform: 'translateY(1.5rem)' },
           to: { opacity: '1', transform: 'none' },
         },
+        marquee: { to: { transform: 'translateX(-50%)' } },
       },
-      animation: { 'link-in': 'link-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both' },
+      animation: {
+        'link-in': 'link-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
+        marquee: 'marquee 40s linear infinite',
+      },
     },
   },
   plugins: [],

@@ -10,7 +10,7 @@ export default [
     files: ['**/*.{js,jsx}'],
     plugins: { react, 'react-hooks': reactHooks },
     languageOptions: {
-      globals: globals.browser,
+      globals: { ...globals.browser, ...globals.node, __SITE_URL__: 'readonly' },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     settings: { react: { version: 'detect' } },
