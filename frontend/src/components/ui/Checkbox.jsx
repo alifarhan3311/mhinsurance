@@ -13,7 +13,7 @@ const Checkbox = forwardRef(function Checkbox(
         <input
           ref={ref}
           type="checkbox"
-          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-ink"
           {...props}
           {...controlProps}
         />

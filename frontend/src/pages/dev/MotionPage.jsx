@@ -36,7 +36,7 @@ export default function MotionPage() {
       </Container>
       <Demo name="SplitTextReveal">
         <Container>
-          <SplitTextReveal as="p" className="font-display text-display">
+          <SplitTextReveal as="p" className="font-medium text-display">
             {HOME.hero.title}
           </SplitTextReveal>
         </Container>
@@ -74,7 +74,7 @@ export default function MotionPage() {
       </Demo>
       <Demo name="CounterUp">
         <Container>
-          <CounterUp value={11} className="font-display text-display" />
+          <CounterUp value={11} className="font-medium text-display" />
         </Container>
       </Demo>
       <Demo name="MagneticButton">

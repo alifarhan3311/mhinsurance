@@ -1,14 +1,27 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useMotion } from '../../hooks/useMotion.js';
+import Dot from '../ui/Dot.jsx';
 import { IN_VIEW, REVEAL } from './easing.js';
 
 const LINE_STAGGER = 0.08;
 
+/** Colours a closing full stop. Other text is returned as it is. */
+const withDot = (text) =>
+  text.endsWith('.') ? (
+    <>
+      {text.slice(0, -1)}
+      <Dot />
+    </>
+  ) : (
+    text
+  );
+
 /**
  * Reveals a heading line by line from behind a mask.
  * Props: `children` (plain text), `as` (tag), `delay` (seconds).
- * Reduced motion: renders plain text.
+ * A full stop at the end is shown in amber.
+ * Reduced motion: renders the text without movement.
  */
 export default function SplitTextReveal({ as: Tag = 'h2', children, delay = 0, ...props }) {
   const { reduced } = useMotion();
@@ -30,7 +43,7 @@ export default function SplitTextReveal({ as: Tag = 'h2', children, delay = 0, .
   if (reduced) {
     return (
       <Tag ref={ref} {...props}>
-        {children}
+        {withDot(children)}
       </Tag>
     );
   }
@@ -54,7 +67,7 @@ export default function SplitTextReveal({ as: Tag = 'h2', children, delay = 0, .
               delay: delay + (lines?.[index] ?? 0) * LINE_STAGGER,
             }}
           >
-            {word}
+            {index === words.length - 1 ? withDot(word) : word}
           </motion.span>
         </span>,
         index < words.length - 1 ? ' ' : null,

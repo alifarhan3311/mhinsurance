@@ -50,7 +50,7 @@ export default function ServicesMenu({ label, className }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className={clsx('inline-flex items-center gap-1.5', className)}
+        className={clsx('gap-1.5', className)}
       >
         {label}
         <ChevronDown
@@ -62,19 +62,19 @@ export default function ServicesMenu({ label, className }) {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-gutter top-full max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-panel border border-ink/10 bg-white p-8"
+        className="absolute inset-x-0 top-full mt-1 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-panel border border-ink/10 bg-white p-8 text-ink shadow-[0_24px_60px_-24px_rgba(20,18,14,0.35)]"
         data-lenis-prevent
       >
         <ul className="grid grid-cols-3 gap-x-10 gap-y-8">
           {SERVICE_CATEGORIES.map((category) => (
             <li key={category.id}>
-              <p className="text-sm text-slate-600">{category.name}</p>
+              <p className="text-sm text-stone-600">{category.name}</p>
               <ul className="mt-2">
                 {getServicesByCategory(category.id).map((service) => (
                   <li key={service.slug}>
                     <Link
                       to={`/services/${service.slug}`}
-                      className="block py-1.5 font-display text-xl hover:text-brand"
+                      className="block py-1.5 font-medium text-xl hover:text-stone-600"
                     >
                       {service.name}
                     </Link>
@@ -86,7 +86,7 @@ export default function ServicesMenu({ label, className }) {
         </ul>
         <Link
           to={ALL_SERVICES_LINK.to}
-          className="mt-8 inline-block font-medium text-brand-600 underline underline-offset-4 hover:text-ink"
+          className="mt-8 inline-block font-medium text-ink underline underline-offset-4 hover:text-stone-600"
         >
           {ALL_SERVICES_LINK.label}
         </Link>

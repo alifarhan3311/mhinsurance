@@ -1,20 +1,10 @@
-@import '@fontsource-variable/fraunces/opsz.css';
-@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/inter/opsz.css';
 @import 'lenis/dist/lenis.css';
 
 /*
- * System fonts resized to the measurements of Fraunces and Inter, so text keeps
- * its line breaks and the page does not move when the web fonts arrive.
+ * A system font resized to the measurements of Inter, so text keeps
+ * its line breaks and the page does not move when the web font arrives.
  */
-@font-face {
-  font-family: 'Fraunces Fallback';
-  src: local('Times New Roman'), local('Liberation Serif'), local('Tinos');
-  size-adjust: 112%;
-  ascent-override: 87.3%;
-  descent-override: 22.8%;
-  line-gap-override: 0%;
-}
-
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial'), local('Liberation Sans'), local('Roboto');
@@ -34,32 +24,32 @@
   }
 
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-white font-sans text-ink antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display;
+    @apply font-medium;
     font-optical-sizing: auto;
     text-wrap: balance;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-brand;
+    @apply outline outline-2 outline-offset-4 outline-ink;
   }
 
   .on-ink :focus-visible {
-    @apply outline-gold-400;
+    @apply outline-amber;
   }
 
   .on-ink .off-ink :focus-visible {
-    @apply outline-brand;
+    @apply outline-ink;
   }
 
   ::selection {
-    @apply bg-ink text-cream;
+    @apply bg-ink text-white;
   }
 }
 

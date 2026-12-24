@@ -2,9 +2,9 @@ import clsx from 'clsx';
 
 const TONES = {
   white: 'border-ink/10 bg-white',
-  cream: 'border-ink/10 bg-cream-100',
-  brand: 'border-brand/20 bg-brand-50',
-  ink: 'on-ink border-ink bg-ink text-cream',
+  cream: 'border-ink/10 bg-bone',
+  brand: 'border-ink/10 bg-bone',
+  ink: 'on-ink border-ink bg-ink text-white',
 };
 
 export default function Card({ as: Tag = 'div', tone = 'white', className, ...props }) {

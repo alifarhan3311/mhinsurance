@@ -3,38 +3,41 @@ import { HOME } from '../../content/home.js';
 import { ParallaxImage, StaggerGrid, StaggerItem } from '../animations/index.js';
 import { Container, SectionHeading } from '../ui/index.js';
 
-// Uneven widths and offsets keep the four points from reading as a plain card grid.
-const PLACEMENT = [
-  'lg:col-span-7 lg:pr-16',
-  'lg:col-span-5 lg:mt-20',
-  'lg:col-span-5',
-  'lg:col-span-7 lg:mt-20 lg:pl-16',
+// The wide and dark tiles keep the four points from reading as a plain card grid.
+const TILES = [
+  'bg-bone lg:col-span-7',
+  'bg-ink text-white lg:col-span-5',
+  'bg-amber lg:col-span-4',
+  'bg-bone lg:col-span-4',
 ];
 
 export default function WhyUs() {
   const { title, pillars, photo } = HOME.why;
   return (
-    <section className="bg-cream-100 py-section">
-      <Container>
-        <div className="grid items-end gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHeading title={title} />
+    <Container as="section" className="py-section">
+      <SectionHeading title={title} align="center" />
+      <StaggerGrid className="mt-14 grid gap-3 lg:grid-cols-12">
+        {pillars.map((pillar, index) => (
+          <StaggerItem
+            key={pillar.title}
+            className={clsx('flex min-h-72 flex-col rounded-panel p-7 lg:min-h-[22rem] lg:p-10', TILES[index])}
+          >
+            <h3 className={clsx('max-w-[16ch] font-medium', index < 2 ? 'text-title' : 'text-heading lg:text-3xl')}>
+              {pillar.title}
+            </h3>
+            <p className={clsx('mt-auto max-w-[44ch] pt-8', index === 1 ? 'text-white/85' : index !== 2 && 'text-stone-600')}>
+              {pillar.body}
+            </p>
+          </StaggerItem>
+        ))}
+        <StaggerItem className="min-h-72 lg:col-span-4">
           <ParallaxImage
             name={photo}
-            sizes="(min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
-            className="aspect-[16/9] rounded-panel"
+            sizes="(min-width: 1024px) 30vw, calc(100vw - 2.5rem)"
+            className="h-72 rounded-panel lg:h-full"
           />
-        </div>
-        <StaggerGrid className="mt-16 grid gap-x-8 gap-y-12 lg:mt-20 lg:grid-cols-12">
-          {pillars.map((pillar, index) => (
-            <StaggerItem key={pillar.title} className={clsx(PLACEMENT[index])}>
-              <h3 className="border-t border-ink/25 pt-6 text-heading lg:text-3xl">
-                {pillar.title}
-              </h3>
-              <p className="mt-3 max-w-[48ch] text-slate-600">{pillar.body}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
-      </Container>
-    </section>
+        </StaggerItem>
+      </StaggerGrid>
+    </Container>
   );
 }

@@ -5,7 +5,7 @@ import CtaBand from '../components/sections/CtaBand.jsx';
 import OfficeMap from '../components/sections/OfficeMap.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
 import TeamSection from '../components/sections/TeamSection.jsx';
-import { Container, SectionHeading } from '../components/ui/index.js';
+import { Container, Panel, SectionHeading } from '../components/ui/index.js';
 import { ABOUT } from '../content/about.js';
 import { META } from '../content/pages.js';
 import { SERVICES } from '../content/services.js';
@@ -28,20 +28,20 @@ export default function AboutPage() {
       <Container as="section" className="grid gap-16 py-section lg:grid-cols-[7fr_5fr] lg:gap-24">
         <div>
           <SectionHeading title={ABOUT.whoTitle} />
-          <FadeUp className="mt-6 max-w-[60ch] space-y-5 text-lead text-slate-600">
+          <FadeUp className="mt-6 max-w-[60ch] space-y-5 text-lead text-stone-600">
             {ABOUT.who.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </FadeUp>
         </div>
-        <FadeUp className="border-l-2 border-brand pl-6 lg:mt-24 lg:pl-8">
+        <FadeUp className="border-l-2 border-ink pl-6 lg:mt-24 lg:pl-8">
           <h2 className="text-heading">{ABOUT.networkTitle}</h2>
-          <p className="mt-4 text-slate-600">{ABOUT.network}</p>
+          <p className="mt-4 text-stone-600">{ABOUT.network}</p>
         </FadeUp>
       </Container>
 
-      <section className="bg-cream-100 py-section">
-        <Container className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+      <Panel>
+        <Container className="grid py-section gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <ParallaxImage
             name={ABOUT.approachPhoto}
             sizes="(min-width: 1024px) 40vw, calc(100vw - 2.5rem)"
@@ -53,23 +53,23 @@ export default function AboutPage() {
               {ABOUT.approach.map(({ title, body }) => (
                 <li key={title} className="border-t border-ink/20 py-6">
                   <h3 className="text-heading">{title}</h3>
-                  <p className="mt-2 max-w-[52ch] text-slate-600">{body}</p>
+                  <p className="mt-2 max-w-[52ch] text-stone-600">{body}</p>
                 </li>
               ))}
             </ol>
           </div>
         </Container>
-      </section>
+      </Panel>
 
       <Container as="section" className="grid gap-16 py-section lg:grid-cols-2 lg:gap-24">
         <div>
           <SectionHeading title={ABOUT.productsTitle} />
-          <ul className="mt-8 font-display text-2xl leading-relaxed lg:text-3xl lg:leading-relaxed">
+          <ul className="mt-8 font-medium text-2xl leading-relaxed lg:text-3xl lg:leading-relaxed">
             {SERVICES.map(({ slug, name }) => (
               <li key={slug}>
                 <Link
                   to={`/services/${slug}`}
-                  className="underline-offset-4 hover:text-brand hover:underline"
+                  className="underline-offset-4 hover:text-ink hover:underline"
                 >
                   {name}
                 </Link>
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </div>
         <div>
           <SectionHeading title={ABOUT.areaTitle} />
-          <p className="mt-6 max-w-[52ch] text-lead text-slate-600">{ABOUT.area}</p>
+          <p className="mt-6 max-w-[52ch] text-lead text-stone-600">{ABOUT.area}</p>
         </div>
       </Container>
 

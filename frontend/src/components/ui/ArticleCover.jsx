@@ -13,7 +13,7 @@ export default function ArticleCover({ article, className, sizes, priority = fal
     return <Photo name={name} alt="" sizes={sizes} priority={priority} className={className} />;
   }
   return (
-    <div className={clsx('bg-brand-50', className)}>
+    <div className={clsx('bg-bone', className)}>
       {!name && cover && (
         <img
           src={cover}

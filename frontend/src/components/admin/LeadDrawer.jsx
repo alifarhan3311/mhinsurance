@@ -21,7 +21,7 @@ function Rows({ title, rows }) {
       <dl className="grid grid-cols-[minmax(7rem,1fr)_2fr] gap-x-4 gap-y-2">
         {filled.map(([label, value]) => (
           <div key={label} className="contents">
-            <dt className="text-slate-600">{label}</dt>
+            <dt className="text-stone-600">{label}</dt>
             <dd className="whitespace-pre-wrap break-words">{value}</dd>
           </div>
         ))}
@@ -124,12 +124,12 @@ function LeadDetails({ lead, onChange }) {
 
       <section className="border-t border-ink/15 py-5">
         <h3 className="mb-3 font-sans font-medium">{text.notes}</h3>
-        {lead.notes.length === 0 && <p className="text-slate-600">{text.noNotes}</p>}
+        {lead.notes.length === 0 && <p className="text-stone-600">{text.noNotes}</p>}
         <ol className="grid gap-4">
           {[...lead.notes].reverse().map((entry) => (
-            <li key={entry._id} className="border-l-2 border-brand pl-4">
+            <li key={entry._id} className="border-l-2 border-ink pl-4">
               <p className="whitespace-pre-wrap">{entry.body}</p>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-stone-600">
                 {entry.by?.name ?? text.formerUser}, {formatDateTime(entry.at)}
               </p>
             </li>

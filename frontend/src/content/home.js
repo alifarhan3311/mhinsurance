@@ -1,34 +1,54 @@
 export const HOME = {
   hero: {
-    eyebrow: 'Licensed in Ontario · Part of Experior Financial Group',
-    title: 'Building financial foundations for families.',
-    intro:
-      'We help Ontario families and small businesses choose insurance that fits their lives, with advice before any product.',
+    // Read out as one sentence. On screen, the last word changes with the photo.
+    title: 'Let’s protect your home, your drive, your family, your business and your pets.',
+    lead: 'Let’s protect your',
+    intro: 'Insurance for Ontario families and small businesses, with advice before any product.',
     primary: { label: 'Get a Free Quote', to: '/quote' },
     secondary: { label: 'Book a Consultation', to: '/contact#book' },
-    callUs: 'Call us',
-    photo: 'family-bike',
+    count: 'types of insurance, one local office in Scarborough',
+    licence: 'Licensed in Ontario. Part of Experior Financial Group.',
+    choose: 'Choose what to protect',
+    pause: 'Pause the slideshow',
+    play: 'Play the slideshow',
+    // `image` is a key in content/heroImages.js.
+    scenes: [
+      { image: 'home', word: 'home', label: 'Home', service: 'home-insurance' },
+      { image: 'drive', word: 'drive', label: 'Auto', service: 'auto-insurance' },
+      { image: 'family', word: 'family', label: 'Life', service: 'term-life-insurance' },
+      { image: 'business', word: 'business', label: 'Business', service: 'business-insurance' },
+      { image: 'pets', word: 'pets', label: 'Pets', service: 'pet-insurance' },
+    ],
+  },
+  hub: {
+    title: 'Everything you count on, connected.',
+    intro: 'Pick a type of insurance to see who it suits and what it covers.',
+    all: { label: 'See all 11 services', to: '/services' },
+    // Clockwise from the top.
+    tiles: [
+      { label: 'Home', service: 'home-insurance' },
+      { label: 'Auto', service: 'auto-insurance' },
+      { label: 'Life', service: 'term-life-insurance' },
+      { label: 'Business', service: 'business-insurance' },
+      { label: 'Benefits', service: 'group-benefits-insurance' },
+      { label: 'Pets', service: 'pet-insurance' },
+      { label: 'Disability', service: 'disability-insurance' },
+      { label: 'Health', service: 'health-insurance' },
+    ],
+    bundleTitle: 'Bring it all to one office.',
+    before: '11 phone calls',
+    from: 11,
+    unit: 'call',
+    bundleNote: 'Eleven types of insurance, one conversation',
+    bundleCta: { label: 'Get a Free Quote', to: '/quote' },
   },
   carriers: {
     title: 'Connected to the carriers Canadians know.',
     pause: 'Pause',
     play: 'Play',
   },
-  services: {
-    title: 'Eleven ways to protect what you have built',
-    tabsLabel: 'Service categories',
-    all: { label: 'See all services', to: '/services' },
-    // Groups for the tabs on the home page.
-    tabs: [
-      { id: 'life', label: 'Life', categories: ['life', 'final-expense'] },
-      { id: 'health', label: 'Health', categories: ['supplemental-health'] },
-      { id: 'business', label: 'Business', categories: ['business'] },
-      { id: 'property-auto', label: 'Property & Auto', categories: ['property-auto'] },
-      { id: 'lifestyle', label: 'Lifestyle', categories: ['lifestyle'] },
-    ],
-  },
   why: {
-    title: 'Why MH Insurance',
+    title: 'Why MH Insurance.',
     photo: 'consultation',
     pillars: [
       {
@@ -50,7 +70,7 @@ export const HOME = {
     ],
   },
   how: {
-    title: 'How it works',
+    title: 'How it works.',
     intro: 'Four steps from the first call to coverage you understand.',
     steps: [
       {
@@ -76,25 +96,17 @@ export const HOME = {
     prefix: "I'm…",
     resultsTitle: 'Worth a look',
   },
-  stats: {
-    title: 'MH Insurance in brief',
-    items: [
-      { number: 11, label: 'insurance products' },
-      { text: 'Mon–Fri', label: 'support from 9 to 6' },
-      { text: 'Ontario', label: 'licensed' },
-      { text: 'Canada-wide', label: 'network we are part of' },
-    ],
-  },
   testimonials: {
-    title: 'What clients say',
+    title: 'What clients say.',
     previous: 'Previous testimonial',
     next: 'Next testimonial',
   },
   resources: {
-    title: 'Read before you decide',
+    title: 'Read before you decide.',
     all: { label: 'All resources', to: '/resources' },
   },
   finalCta: {
+    image: 'family',
     title: 'Let’s talk about what you want to protect.',
     intro: 'Leave your number and we will call you back during office hours. Or call us now.',
   },

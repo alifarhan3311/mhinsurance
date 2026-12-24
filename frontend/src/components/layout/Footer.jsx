@@ -3,7 +3,7 @@ import { COMPANY } from '../../config/company.js';
 import { LEGAL_LINKS, QUICK_LINKS } from '../../config/nav.js';
 import { SERVICES } from '../../content/services.js';
 import { DISCLAIMER, UI } from '../../content/ui.js';
-import { Container } from '../ui/index.js';
+import { Container, Panel } from '../ui/index.js';
 import {
   AddressLink,
   EmailLink,
@@ -39,9 +39,9 @@ const serviceLinks = SERVICES.map(({ name, slug }) => ({ label: name, to: `/serv
 
 export default function Footer() {
   return (
-    <footer className="on-ink border-t border-cream/15 bg-ink text-cream/85">
-      <Container className="pb-36 pt-20 md:pb-10 lg:pt-28">
-        <p className="max-w-[22ch] font-display text-title text-white">{COMPANY.tagline}</p>
+    <Panel as="footer" tone="ink" className="mb-24 text-white/85 md:mb-frame">
+      <Container className="pb-8 pt-20 lg:pt-28">
+        <p className="max-w-[24ch] text-title font-medium text-white">{COMPANY.tagline}</p>
 
         <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-[1.3fr_1.2fr_0.7fr_1.3fr]">
           <Column title={COMPANY.name}>
@@ -63,9 +63,9 @@ export default function Footer() {
           </Column>
         </div>
 
-        <p className="mt-16 max-w-[95ch] text-sm leading-relaxed text-cream/70">{DISCLAIMER}</p>
+        <p className="mt-16 max-w-[95ch] text-sm leading-relaxed text-white/70">{DISCLAIMER}</p>
 
-        <div className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-cream/15 pt-6 text-sm">
+        <div className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm">
           <p>
             © {new Date().getFullYear()} {COMPANY.name}
           </p>
@@ -80,6 +80,6 @@ export default function Footer() {
           </ul>
         </div>
       </Container>
-    </footer>
+    </Panel>
   );
 }

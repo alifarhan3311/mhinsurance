@@ -41,8 +41,8 @@ export default function AdminLayout() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]">
       <SkipLink />
-      <div className="on-ink flex flex-col gap-4 bg-ink p-4 text-cream lg:sticky lg:top-0 lg:h-dvh lg:p-5">
-        <p className="font-display text-xl">{UI.adminTitle}</p>
+      <div className="on-ink flex flex-col gap-4 bg-ink p-4 text-white lg:sticky lg:top-0 lg:h-dvh lg:p-5">
+        <p className="font-medium text-xl">{UI.adminTitle}</p>
         <nav aria-label={UI.adminNavigation}>
           <ul className="flex flex-wrap gap-1 lg:flex-col">
             {ADMIN_NAV.map(({ label, to }) => (
@@ -51,7 +51,7 @@ export default function AdminLayout() {
                   to={to}
                   end={to === '/admin'}
                   className={({ isActive }) =>
-                    clsx('block rounded-lg px-3 py-2 hover:bg-cream/10', isActive && 'bg-cream/15')
+                    clsx('block rounded-lg px-3 py-2 hover:bg-white/10', isActive && 'bg-white/15')
                   }
                 >
                   {label}
@@ -61,7 +61,7 @@ export default function AdminLayout() {
           </ul>
         </nav>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm lg:mt-auto lg:flex-col lg:items-start">
-          <p className="text-cream/80">{user.name}</p>
+          <p className="text-white/80">{user.name}</p>
           <Link to="/" className="underline underline-offset-4">
             {UI.backToSite}
           </Link>

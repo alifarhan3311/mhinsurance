@@ -9,12 +9,12 @@ const COMPONENTS = {
   ul: ({ children }) => <ul className="my-5 list-disc space-y-2 pl-6">{children}</ul>,
   ol: ({ children }) => <ol className="my-5 list-decimal space-y-2 pl-6">{children}</ol>,
   a: ({ children, href }) => (
-    <a href={href} className="text-brand-600 underline underline-offset-4 hover:text-ink">
+    <a href={href} className="text-ink underline underline-offset-4 hover:text-stone-600">
       {children}
     </a>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="my-6 border-l-2 border-brand pl-5">{children}</blockquote>
+    <blockquote className="my-6 border-l-2 border-ink pl-5">{children}</blockquote>
   ),
 };
 

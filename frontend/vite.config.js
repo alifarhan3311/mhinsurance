@@ -32,15 +32,15 @@ async function getArticlePaths(apiUrl) {
   }
 }
 
-/** Starts the two fonts every page uses early, before the stylesheet asks for them. */
-function preloadFonts() {
+/** Starts the font every page uses early, before the stylesheet asks for it. */
+function preloadFont() {
   return {
-    name: 'mh-preload-fonts',
+    name: 'mh-preload-font',
     transformIndexHtml: {
       order: 'post',
       handler: (_html, { bundle }) =>
         Object.keys(bundle ?? {})
-          .filter((file) => /(fraunces|inter)-latin-(opsz|wght)-normal.*\.woff2$/.test(file))
+          .filter((file) => /inter-latin-opsz-normal.*\.woff2$/.test(file))
           .map((file) => ({
             tag: 'link',
             attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${file}`, crossorigin: '' },
@@ -89,7 +89,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl = env.VITE_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : '');
 
   return {
-    plugins: [react(), preloadFonts(), seoFiles(siteUrl, env.VITE_API_URL)],
+    plugins: [react(), preloadFont(), seoFiles(siteUrl, env.VITE_API_URL)],
     define: { __SITE_URL__: JSON.stringify(siteUrl) },
     server: { port: 5173 },
   };

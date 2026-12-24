@@ -11,7 +11,7 @@ export default function ResourcesTeaser() {
   if (!data?.items.length) return null;
 
   return (
-    <Container as="section" className="pb-section">
+    <Container as="section" className="py-section">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading title={title} />
         <Button to={all.to} variant="secondary">
