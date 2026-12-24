@@ -56,11 +56,11 @@ export default function Header() {
 
   return (
     <header className={clsx('fixed inset-x-0 top-0 z-40', overPhoto && 'on-ink')}>
-      {/* The blur sits on its own layer: on the header itself it would trap the mobile menu. */}
+      {/* On its own layer, so it can fade in. */}
       <div
         aria-hidden="true"
         className={clsx(
-          'absolute inset-0 -z-10 bg-white/95 backdrop-blur-md transition-opacity duration-300',
+          'absolute inset-0 -z-10 bg-white transition-opacity duration-300',
           scrolled && !overPhoto ? 'opacity-100' : 'opacity-0',
         )}
       />

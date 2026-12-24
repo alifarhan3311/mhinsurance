@@ -10,7 +10,7 @@ export default function FaqPage() {
   return (
     <>
       <Seo {...META.faq} jsonLd={[faqJsonLd(FAQ.groups.flatMap(({ items }) => items))]} />
-      <PageHero title={FAQ.title} intro={FAQ.intro} />
+      <PageHero title={FAQ.title} intro={FAQ.intro} photo="home-study" />
       <Container className="space-y-16 pb-section lg:space-y-24">
         {FAQ.groups.map(({ title, items }) => (
           <section key={title} className="grid gap-6 lg:grid-cols-[4fr_8fr] lg:gap-16">

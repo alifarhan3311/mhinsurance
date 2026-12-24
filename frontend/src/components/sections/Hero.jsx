@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import clsx from 'clsx';
 import { HERO_IMAGES } from '../../content/heroImages.js';
 import { HOME } from '../../content/home.js';
-import { SERVICES, getService } from '../../content/services.js';
+import { getService } from '../../content/services.js';
 import { useMotion } from '../../hooks/useMotion.js';
-import { useHeaderOverPhoto } from '../../store/header.js';
 import { REVEAL } from '../animations/easing.js';
-import { Button, Dot, Panel, ServiceIcon } from '../ui/index.js';
+import { Button, Dot, ServiceIcon } from '../ui/index.js';
 
 const RING = 2 * Math.PI * 20;
 
@@ -19,7 +18,7 @@ function Scene({ image, active, first, reduced }) {
   return (
     <motion.picture
       aria-hidden="true"
-      className="absolute inset-0 -z-20 bg-cover bg-center"
+      className="absolute inset-0 bg-cover bg-center"
       style={{ backgroundImage: `url(${blur})` }}
       initial={false}
       animate={{ opacity: active ? 1 : 0, scale: active || reduced ? 1 : 1.08 }}
@@ -55,7 +54,7 @@ function SceneCard({ scene, active, playing, onSelect, onDone }) {
   return (
     <li
       className={clsx(
-        'relative h-24 min-w-0 overflow-hidden rounded-card transition-[flex-grow,flex-basis] duration-700 ease-reveal sm:h-28',
+        'relative h-24 min-w-0 overflow-hidden rounded-card transition-[flex-grow,flex-basis] duration-700 ease-reveal sm:h-28 [@media(max-height:760px)]:h-24',
         active ? 'grow basis-52 sm:basis-80' : 'grow-0 basis-10 sm:basis-28',
       )}
     >
@@ -110,15 +109,21 @@ function SceneCard({ scene, active, playing, onSelect, onDone }) {
   );
 }
 
-export default function Hero() {
-  const { title, lead, intro, primary, secondary, count, licence, choose, pause, play, scenes } = HOME.hero;
+/**
+ * Full-screen photos with one giant word that changes with them.
+ * ShieldStory passes the styles that close the photo into a shield, and `away` once
+ * the text has gone.
+ */
+const Hero = forwardRef(function Hero(
+  { style, photoStyle, textStyle, away = false, className = 'relative' },
+  outerRef,
+) {
+  const { title, lead, intro, primary, secondary, licence, choose, pause, play, scenes } = HOME.hero;
   const { reduced } = useMotion();
-  const ref = useRef(null);
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   // The other photos wait until the first one and the page have loaded.
   const [loadAll, setLoadAll] = useState(false);
-  useHeaderOverPhoto(ref);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoadAll(true), 2500);
@@ -131,78 +136,85 @@ export default function Hero() {
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.8, ease: REVEAL, delay },
   });
-  const line = 'block overflow-hidden pb-[0.16em] -mb-[0.16em]';
+  const moveUp = { duration: 0.9, ease: REVEAL };
 
   return (
-    <Panel
-      ref={ref}
-      tone="photo"
-      className="mt-frame flex h-[calc(100svh-7.5rem)] min-h-[36rem] flex-col items-center px-4 pb-4 pt-28 text-center sm:px-6 sm:pb-6 md:h-[calc(100svh-2*theme(spacing.frame))] lg:min-h-[42rem] lg:pt-32"
-    >
-      {scenes.map(({ image }, index) =>
-        index === current || loadAll ? (
-          <Scene key={image} image={image} active={index === current} first={index === 0} reduced={reduced} />
-        ) : null,
+    <motion.div
+      ref={outerRef}
+      style={style}
+      className={clsx(
+        'on-ink isolate mx-frame mt-frame h-[calc(100svh-7.5rem)] min-h-[34rem] overflow-clip rounded-panel text-white md:h-[calc(100svh-2*theme(spacing.frame))]',
+        className,
       )}
-      <div
+    >
+      <motion.div style={photoStyle} className="absolute inset-0 -z-20">
+        {scenes.map(({ image }, index) =>
+          index === current || loadAll ? (
+            <Scene key={image} image={image} active={index === current} first={index === 0} reduced={reduced} />
+          ) : null,
+        )}
+      </motion.div>
+      <motion.div
+        style={textStyle && { opacity: textStyle.opacity }}
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(20,18,14,0.5),rgba(20,18,14,0.34)_48%,rgba(20,18,14,0.05)_66%,rgba(20,18,14,0.5))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(20,18,14,0.45),rgba(20,18,14,0.05)_35%,rgba(20,18,14,0.25)_50%,rgba(20,18,14,0.78)_80%,rgba(20,18,14,0.85))] lg:bg-[radial-gradient(ellipse_50%_55%_at_90%_12%,rgba(20,18,14,0.6),rgba(20,18,14,0)),linear-gradient(to_bottom,rgba(20,18,14,0.45),rgba(20,18,14,0.05)_35%,rgba(20,18,14,0.25)_50%,rgba(20,18,14,0.78)_80%,rgba(20,18,14,0.85))]"
       />
 
-      <h1 className="text-hero">
-        <span className="sr-only">{title}</span>
-        <span aria-hidden="true">
-          <span className={line}>
-            <motion.span
-              className="block"
-              initial={reduced ? false : { y: '110%' }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.9, ease: REVEAL, delay: 0.15 }}
-            >
-              {lead}
-            </motion.span>
-          </span>
-          <span className={clsx(line, 'relative')}>
-            <AnimatePresence mode="popLayout" initial={!reduced}>
-              <motion.span
-                key={scenes[current].word}
-                className="block"
-                initial={reduced ? false : { y: '110%' }}
-                animate={{ y: 0 }}
-                exit={reduced ? { opacity: 0 } : { y: '-110%' }}
-                transition={{ duration: reduced ? 0.01 : 0.8, ease: REVEAL }}
-              >
-                {scenes[current].word}
-                <Dot />
-              </motion.span>
-            </AnimatePresence>
-          </span>
-        </span>
-      </h1>
-
-      <motion.p {...enter(0.45)} className="mt-5 max-w-[36ch] text-lead sm:max-w-[44ch]">
-        {intro}
-      </motion.p>
-      <motion.div {...enter(0.55)} className="mt-6 flex justify-center gap-2">
-        <Button to={primary.to} variant="accent" size="lg" arrow>
-          {primary.label}
-        </Button>
-        {/* Phones get this link further down the page. */}
-        <Button to={secondary.to} variant="outline" size="lg" className="hidden sm:inline-flex">
-          {secondary.label}
-        </Button>
-      </motion.div>
-
       <motion.div
-        {...enter(0.7)}
-        className="mt-auto flex w-full items-end justify-between gap-8 pt-6 text-left"
+        style={textStyle}
+        inert={away ? '' : undefined}
+        className="relative flex h-full flex-col justify-end px-4 pb-4 sm:px-6 lg:pb-6"
       >
-        <div className="hidden max-w-60 lg:block">
-          <p className="text-6xl font-medium tracking-tighter">{SERVICES.length}</p>
-          <p className="mt-1">{count}</p>
-          <p className="mt-3 text-sm text-white/80">{licence}</p>
-        </div>
-        <div className="flex w-full min-w-0 items-center gap-2 lg:w-[min(52rem,64%)]">
+        <h1 className="lg:order-last">
+          <span className="sr-only">{title}</span>
+          <span aria-hidden="true">
+            <span className="block overflow-hidden pb-[0.16em] text-title font-medium lg:flex lg:min-h-28 lg:items-end lg:pb-3">
+              <motion.span
+                className="block"
+                initial={reduced ? false : { y: '120%' }}
+                animate={{ y: 0 }}
+                transition={{ ...moveUp, delay: 0.15 }}
+              >
+                {lead}
+              </motion.span>
+            </span>
+            {/* The margin lines the letters up with the text above them. */}
+            <span className="relative -mb-[0.05em] -ml-[0.05em] block overflow-hidden whitespace-nowrap pb-[0.2em] pt-[0.05em] text-giant">
+              <AnimatePresence mode="popLayout" initial={!reduced}>
+                <motion.span
+                  key={scenes[current].word}
+                  className="block w-fit pl-[0.01em] pr-[0.1em]"
+                  initial={reduced ? false : { y: '125%' }}
+                  animate={{ y: 0 }}
+                  exit={reduced ? { opacity: 0 } : { y: '-125%' }}
+                  transition={reduced ? { duration: 0.01 } : moveUp}
+                >
+                  {scenes[current].word}
+                  <Dot />
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </span>
+        </h1>
+
+        <motion.div {...enter(0.45)} className="lg:absolute lg:right-6 lg:top-28 lg:w-[27.5rem] [@media(max-height:640px)]:lg:top-24">
+          <p className="max-w-[40ch] lg:text-lead">{intro}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button to={primary.to} variant="accent" size="lg" arrow>
+              {primary.label}
+            </Button>
+            {/* Phones get this link further down the page. */}
+            <Button to={secondary.to} variant="outline" size="lg" className="hidden sm:inline-flex">
+              {secondary.label}
+            </Button>
+          </div>
+          <p className="mt-5 hidden text-sm text-white/85 lg:block [@media(max-height:760px)]:lg:hidden">{licence}</p>
+        </motion.div>
+
+        <motion.div
+          {...enter(0.7)}
+          className="mt-5 flex w-full min-w-0 items-center gap-2 lg:absolute lg:bottom-[calc(min(19.4vw,30svh)*0.98+2.25rem)] lg:right-6 lg:w-[min(46rem,56%)]"
+        >
           {!reduced && (
             <button
               type="button"
@@ -225,8 +237,10 @@ export default function Hero() {
               />
             ))}
           </ul>
-        </div>
+        </motion.div>
       </motion.div>
-    </Panel>
+    </motion.div>
   );
-}
+});
+
+export default Hero;

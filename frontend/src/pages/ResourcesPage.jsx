@@ -43,7 +43,7 @@ export default function ResourcesPage() {
   return (
     <>
       <Seo {...META.resources} />
-      <PageHero title={META.resources.title} intro={META.resources.description} />
+      <PageHero title={META.resources.title} intro={META.resources.description} photo="paperwork" />
       <Container className="pb-section">
         <div className="grid gap-5 border-t border-ink/15 pt-8 sm:grid-cols-2 lg:max-w-3xl">
           <Input

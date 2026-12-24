@@ -1,8 +1,3 @@
-import { useState } from 'react';
-import { A11y, Navigation } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import 'swiper/css';
 import {
   PLACEHOLDER_TESTIMONIALS,
   PLACEHOLDER_TESTIMONIAL_LABEL,
@@ -10,68 +5,46 @@ import {
 } from '../../content/_placeholders.js';
 import { HOME } from '../../content/home.js';
 import { useMotion } from '../../hooks/useMotion.js';
-import { Badge, Container, PlaceholderRibbon, SectionHeading } from '../ui/index.js';
+import { useSlider } from '../../hooks/useSlider.js';
+import { Badge, Container, PlaceholderRibbon, SectionHeading, SliderArrows } from '../ui/index.js';
 
-const arrow =
-  'grid size-12 place-items-center rounded-full border border-ink/30 hover:border-ink disabled:opacity-40';
-
+/** Needs at least three testimonials to fill the row on wide screens. */
 export default function Testimonials() {
   const { title, previous, next } = HOME.testimonials;
   const { reduced } = useMotion();
-  const [swiper, setSwiper] = useState(null);
+  const { ref, move } = useSlider({ disabled: reduced });
 
   return (
-    <section className="py-section">
+    <section className="overflow-clip py-section">
       <Container>
         <PlaceholderRibbon />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading title={title} />
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label={previous}
-              onClick={() => swiper.slidePrev()}
-              className={arrow}
-            >
-              <ArrowLeft aria-hidden="true" className="size-5" />
-            </button>
-            <button
-              type="button"
-              aria-label={next}
-              onClick={() => swiper.slideNext()}
-              className={arrow}
-            >
-              <ArrowRight aria-hidden="true" className="size-5" />
-            </button>
-          </div>
+          {!reduced && <SliderArrows previous={previous} next={next} onMove={move} />}
         </div>
-        <Swiper
-          modules={[A11y, Navigation]}
-          onSwiper={setSwiper}
-          rewind
-          speed={reduced ? 0 : 500}
-          spaceBetween={24}
-          slidesPerView={1}
-          breakpoints={{ 1024: { slidesPerView: 1.6 } }}
-          className="mt-12"
-        >
-          {PLACEHOLDER_TESTIMONIALS.map(({ id, quote, name, detail }) => (
-            <SwiperSlide key={id} className="!h-auto">
-              <figure className="flex h-full flex-col rounded-panel bg-bone p-8 lg:p-12">
-                {TODO_REPLACE && <Badge className="mb-6 self-start">{PLACEHOLDER_TESTIMONIAL_LABEL}</Badge>}
-                <blockquote className="font-medium text-2xl leading-snug lg:text-3xl">
-                  {quote}
-                </blockquote>
-                <figcaption className="mt-auto pt-8 text-stone-600">
-                  <span className="font-medium text-ink">{name}</span>
-                  <br />
-                  {detail}
-                </figcaption>
-              </figure>
-            </SwiperSlide>
-          ))}
-        </Swiper>
       </Container>
+      <ul
+        ref={ref}
+        className={
+          reduced
+            ? 'mx-auto mt-12 grid max-w-container gap-4 px-gutter lg:grid-cols-3'
+            : 'ml-[calc(50%-var(--slide)/2)] mt-12 flex touch-pan-y select-none [--slide:min(88vw,52rem)] 2xl:[--slide:44vw]'
+        }
+      >
+        {PLACEHOLDER_TESTIMONIALS.map(({ id, quote, name, detail }) => (
+          <li key={id} className={reduced ? undefined : 'w-[--slide] shrink-0 px-1.5'}>
+            <figure className="flex h-full flex-col rounded-panel bg-bone p-8 lg:p-12">
+              {TODO_REPLACE && <Badge className="mb-6 self-start">{PLACEHOLDER_TESTIMONIAL_LABEL}</Badge>}
+              <blockquote className="text-2xl font-medium leading-snug lg:text-3xl">{quote}</blockquote>
+              <figcaption className="mt-auto pt-8 text-stone-600">
+                <span className="font-medium text-ink">{name}</span>
+                <br />
+                {detail}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -6,7 +6,6 @@ export const HOME = {
     intro: 'Insurance for Ontario families and small businesses, with advice before any product.',
     primary: { label: 'Get a Free Quote', to: '/quote' },
     secondary: { label: 'Book a Consultation', to: '/contact#book' },
-    count: 'types of insurance, one local office in Scarborough',
     licence: 'Licensed in Ontario. Part of Experior Financial Group.',
     choose: 'Choose what to protect',
     pause: 'Pause the slideshow',
@@ -21,7 +20,7 @@ export const HOME = {
     ],
   },
   hub: {
-    title: 'Everything you count on, connected.',
+    title: 'Everything you count on, under one shield.',
     intro: 'Pick a type of insurance to see who it suits and what it covers.',
     all: { label: 'See all 11 services', to: '/services' },
     // Clockwise from the top.
@@ -42,6 +41,12 @@ export const HOME = {
     bundleNote: 'Eleven types of insurance, one conversation',
     bundleCta: { label: 'Get a Free Quote', to: '/quote' },
   },
+  deck: {
+    title: 'Eleven ways to be covered.',
+    intro: 'Drag the cards, or use the arrows. Open one to see who it suits.',
+    previous: 'Previous service',
+    next: 'Next service',
+  },
   carriers: {
     title: 'Connected to the carriers Canadians know.',
     pause: 'Pause',
@@ -49,21 +54,29 @@ export const HOME = {
   },
   why: {
     title: 'Why MH Insurance.',
-    photo: 'consultation',
+    // `tab` is the short label on the folder. `photo` is a key in content/images.js.
     pillars: [
       {
+        tab: 'Advice',
+        photo: 'consultation',
         title: 'Independent advice, many carriers',
         body: 'We compare options from several insurers and explain how they differ, so you can choose with the facts in front of you.',
       },
       {
+        tab: 'Local',
+        photo: 'shop-owner',
         title: 'Local to Scarborough, serving all of Ontario',
         body: 'Visit our office on Markham Road, or meet us by phone from anywhere in the province.',
       },
       {
+        tab: 'Plan',
+        photo: 'paperwork',
         title: 'A plan, not just a policy',
         body: 'We start with your income, debts, family and goals. The product comes after we understand the need.',
       },
       {
+        tab: 'Aftercare',
+        photo: 'three-generations',
         title: "We're here after the paperwork",
         body: 'Life changes. We review your coverage with you when you move, marry, have children or change jobs.',
       },

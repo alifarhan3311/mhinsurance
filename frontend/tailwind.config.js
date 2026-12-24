@@ -19,7 +19,9 @@ export default {
         sans: ['"Inter Variable"', '"Inter Fallback"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        hero: ['clamp(2.5rem, 0.6rem + 9vw, 8.5rem)', { lineHeight: '0.98', letterSpacing: '-0.05em' }],
+        // One word across the whole screen.
+        giant: ['min(19.4vw, 30svh)', { lineHeight: '0.8', letterSpacing: '-0.065em' }],
+        hero: ['clamp(2.5rem, 0.6rem + 9vw, 8.5rem)', { lineHeight: '0.94', letterSpacing: '-0.05em' }],
         display: ['clamp(2.75rem, 1.5rem + 4.6vw, 6rem)', { lineHeight: '1', letterSpacing: '-0.045em' }],
         title: ['clamp(2.125rem, 1.4rem + 2.6vw, 4rem)', { lineHeight: '1.04', letterSpacing: '-0.04em' }],
         heading: ['clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem)', { lineHeight: '1.2', letterSpacing: '-0.025em' }],

@@ -13,6 +13,7 @@ export { default as Panel } from './Panel.jsx';
 export { default as Photo } from './Photo.jsx';
 export { default as PlaceholderRibbon } from './PlaceholderRibbon.jsx';
 export { default as ServiceIcon } from './ServiceIcon.jsx';
+export { default as SliderArrows } from './SliderArrows.jsx';
 export { default as Textarea } from './Textarea.jsx';
 export { default as ServiceCard } from './ServiceCard.jsx';
 export { default as ArticleCard } from './ArticleCard.jsx';
