@@ -4,7 +4,13 @@ import { LEGAL_LINKS, QUICK_LINKS } from '../../config/nav.js';
 import { SERVICES } from '../../content/services.js';
 import { DISCLAIMER, UI } from '../../content/ui.js';
 import { Container } from '../ui/index.js';
-import { AddressLink, EmailLink, OfficeHours, PhoneLinks } from './ContactDetails.jsx';
+import {
+  AddressLink,
+  EmailLink,
+  InstagramLink,
+  OfficeHours,
+  PhoneLinks,
+} from './ContactDetails.jsx';
 
 function LinkList({ links }) {
   return (
@@ -33,8 +39,8 @@ const serviceLinks = SERVICES.map(({ name, slug }) => ({ label: name, to: `/serv
 
 export default function Footer() {
   return (
-    <footer className="on-ink bg-ink text-cream/85">
-      <Container className="pb-10 pt-20 lg:pt-28">
+    <footer className="on-ink border-t border-cream/15 bg-ink text-cream/85">
+      <Container className="pb-36 pt-20 md:pb-10 lg:pt-28">
         <p className="max-w-[22ch] font-display text-title text-white">{COMPANY.tagline}</p>
 
         <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-[1.3fr_1.2fr_0.7fr_1.3fr]">
@@ -53,15 +59,7 @@ export default function Footer() {
             <PhoneLinks />
             <EmailLink className="inline-block py-1" />
             <br />
-            <a
-              href={COMPANY.social.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-block py-1 underline-offset-4 hover:underline"
-            >
-              {UI.instagram}
-              <span className="sr-only"> {UI.opensInNewTab}</span>
-            </a>
+            <InstagramLink className="inline-block py-1" />
           </Column>
         </div>
 

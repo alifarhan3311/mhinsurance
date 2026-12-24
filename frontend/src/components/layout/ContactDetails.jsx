@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { COMPANY, MAPS_URL } from '../../config/company.js';
 import { UI } from '../../content/ui.js';
+import { useSite } from '../../store/site.js';
 
 const link = 'underline-offset-4 hover:underline';
 
@@ -42,14 +43,29 @@ export function AddressLink({ className }) {
 }
 
 export function OfficeHours({ className }) {
+  const hours = useSite((state) => state.hours);
   return (
     <dl className={clsx('grid gap-1', className)}>
-      {COMPANY.hours.map(({ days, time }) => (
-        <div key={days} className="flex flex-wrap justify-between gap-x-6">
+      {hours.map(({ days, time }) => (
+        <div key={days} className="flex flex-wrap justify-between gap-x-3">
           <dt>{days}</dt>
           <dd className="tabular-nums">{time}</dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+export function InstagramLink({ className }) {
+  return (
+    <a
+      href={COMPANY.social.instagram}
+      target="_blank"
+      rel="noreferrer"
+      className={clsx(link, className)}
+    >
+      {UI.instagram}
+      <span className="sr-only"> {UI.opensInNewTab}</span>
+    </a>
   );
 }

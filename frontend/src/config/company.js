@@ -30,3 +30,7 @@ export const COMPANY = {
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   COMPANY.address.mapsQuery,
 )}`;
+
+export const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(
+  COMPANY.address.mapsQuery,
+)}&output=embed`;

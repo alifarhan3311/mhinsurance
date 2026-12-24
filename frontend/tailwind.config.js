@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
-        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces Variable"', '"Fraunces Fallback"', 'Georgia', 'serif'],
+        sans: ['"Inter Variable"', '"Inter Fallback"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         display: ['clamp(2.75rem, 1.6rem + 4.3vw, 5.5rem)', { lineHeight: '1.02', letterSpacing: '-0.035em' }],
@@ -39,8 +39,12 @@ export default {
           from: { opacity: '0', transform: 'translateY(1.5rem)' },
           to: { opacity: '1', transform: 'none' },
         },
+        marquee: { to: { transform: 'translateX(-50%)' } },
       },
-      animation: { 'link-in': 'link-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both' },
+      animation: {
+        'link-in': 'link-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
+        marquee: 'marquee 40s linear infinite',
+      },
     },
   },
   plugins: [],

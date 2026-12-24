@@ -8,7 +8,7 @@ const Checkbox = forwardRef(function Checkbox(
 ) {
   const { controlProps, hintId, errorId } = useField({ id, hint, error });
   return (
-    <div className={clsx('grid gap-2', className)}>
+    <div className={clsx('grid content-start gap-2', className)}>
       <label htmlFor={controlProps.id} className="flex cursor-pointer items-start gap-3">
         <input
           ref={ref}
