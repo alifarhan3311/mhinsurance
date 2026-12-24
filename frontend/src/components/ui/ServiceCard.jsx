@@ -22,7 +22,7 @@ export default function ServiceCard({ service, body, linkLabel, headingLevel: He
         />
       </span>
       <Heading className="mt-8 text-heading">{service.name}</Heading>
-      <p className="mt-2 text-stone-600">{body ?? service.oneLiner}</p>
+      <p className="mt-2 text-slate-600">{body ?? service.oneLiner}</p>
       {linkLabel && (
         <span className="mt-auto pt-6 font-medium underline-offset-4 group-hover:underline">
           {linkLabel}

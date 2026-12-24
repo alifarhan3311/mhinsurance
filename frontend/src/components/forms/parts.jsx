@@ -56,7 +56,7 @@ export function FormSuccess({ children }) {
       role="status"
       tabIndex={-1}
       ref={(element) => element?.focus()}
-      className="flex items-start gap-3 rounded-card bg-bone p-6 text-lg text-ink outline-none"
+      className="flex items-start gap-3 rounded-card bg-mist p-6 text-lg text-ink outline-none"
     >
       <CircleCheck aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-ink" />
       {children}

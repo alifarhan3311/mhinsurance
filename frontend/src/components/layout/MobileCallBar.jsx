@@ -12,7 +12,7 @@ export default function MobileCallBar() {
       aria-label={UI.contact}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-white/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md md:hidden"
     >
-      <p className="mb-1.5 text-center text-xs text-stone-600">
+      <p className="mb-1.5 text-center text-xs text-slate-600">
         {weekdays.days}, {weekdays.time}
       </p>
       <div className="grid grid-cols-3 gap-2">
@@ -24,7 +24,7 @@ export default function MobileCallBar() {
           <Mail aria-hidden="true" className="size-4 shrink-0" />
           {UI.email}
         </Button>
-        <Button to={QUOTE_LINK.to} className="gap-1.5 whitespace-nowrap !px-1">
+        <Button to={QUOTE_LINK.to} variant="accent" className="gap-1.5 whitespace-nowrap !px-1">
           {UI.getQuote}
         </Button>
       </div>

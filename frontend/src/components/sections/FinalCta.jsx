@@ -30,7 +30,7 @@ export default function FinalCta() {
           <Button to={secondary.to} variant="outline" size="lg" className="mt-8 self-start">
             {secondary.label}
           </Button>
-          <PhoneLinks className="mt-8 text-2xl font-medium tracking-tight lg:mt-auto lg:text-4xl" />
+          <PhoneLinks className="mt-8 text-2xl font-medium tracking-tight lg:mt-auto lg:pt-8 lg:text-4xl" />
         </div>
         <FadeUp className="off-ink rounded-panel bg-white p-6 text-ink sm:p-9">
           <LoadWhenNear fallback={<div className="min-h-[30rem]" />}>

@@ -7,11 +7,11 @@ export default {
       transparent: 'transparent',
       current: 'currentColor',
       white: '#FFFFFF',
-      ink: { DEFAULT: '#14120E', 900: '#0A0906', 500: '#2E2B24' },
-      bone: { DEFAULT: '#EFEEE8', 300: '#DEDCD2' },
-      // Amber is too light for text on white or bone. Use it for shapes, or text on ink.
-      amber: { DEFAULT: '#FFB648', 600: '#F5A124' },
-      stone: { 600: '#5E5A51', 400: '#A7A398' },
+      ink: { DEFAULT: '#0C2A4A', 900: '#071B31', 500: '#1D4168' },
+      mist: { DEFAULT: '#EAF1F7', 300: '#CADCEB' },
+      // Mint is too light for text on white or mist. Use it for shapes, or text on ink.
+      mint: { DEFAULT: '#5FD6A7', 600: '#43C392' },
+      slate: { 600: '#4B5D70', 400: '#9DB0C2' },
       danger: '#B3261E',
     },
     extend: {
@@ -41,11 +41,11 @@ export default {
           from: { opacity: '0', transform: 'translateY(1.5rem)' },
           to: { opacity: '1', transform: 'none' },
         },
-        ring: { from: { strokeDashoffset: '125.7' }, to: { strokeDashoffset: '0' } },
+        fill: { from: { transform: 'scaleX(0)' }, to: { transform: 'none' } },
         marquee: { to: { transform: 'translateX(-50%)' } },
       },
       animation: {
-        ring: 'ring 6s linear forwards',
+        fill: 'fill 6s linear forwards',
         'link-in': 'link-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
         marquee: 'marquee 40s linear infinite',
       },

@@ -13,7 +13,7 @@ export default function LegalPage({ page }) {
       <Seo {...META[page]} />
       <PageHero title={title} intro={intro}>
         {LEGAL_REVIEW_PENDING && (
-          <p className="mt-8 w-fit rounded-control border border-amber bg-amber/15 px-5 py-3">
+          <p className="mt-8 w-fit rounded-control border border-mint bg-mint/15 px-5 py-3">
             {LEGAL_REVIEW_NOTE}
           </p>
         )}
@@ -25,7 +25,7 @@ export default function LegalPage({ page }) {
             className="grid gap-4 border-t border-ink/15 py-10 lg:grid-cols-[4fr_8fr] lg:gap-16"
           >
             <h2 className="text-heading">{section.title}</h2>
-            <div className="max-w-[68ch] space-y-4 text-stone-600">
+            <div className="max-w-[68ch] space-y-4 text-slate-600">
               {section.content.map((block) =>
                 Array.isArray(block) ? (
                   <ul key={block[0]} className="list-disc space-y-2 pl-5">

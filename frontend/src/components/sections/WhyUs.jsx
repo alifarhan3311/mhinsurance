@@ -4,9 +4,9 @@ import { Container, Photo, SectionHeading } from '../ui/index.js';
 
 // Paper colour of each folder, and the text that goes on it.
 const FOLDERS = [
-  { paper: 'text-bone', text: 'text-ink', body: 'text-stone-600' },
-  { paper: 'text-amber', text: 'text-ink', body: 'text-ink' },
-  { paper: 'text-bone-300', text: 'text-ink', body: 'text-ink-500' },
+  { paper: 'text-mist', text: 'text-ink', body: 'text-slate-600' },
+  { paper: 'text-mint', text: 'text-ink', body: 'text-ink' },
+  { paper: 'text-mist-300', text: 'text-ink', body: 'text-ink-500' },
   { paper: 'text-ink', text: 'text-white', body: 'text-white/85' },
 ];
 

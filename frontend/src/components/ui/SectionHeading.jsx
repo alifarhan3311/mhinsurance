@@ -18,7 +18,7 @@ export default function SectionHeading({
         {title}
       </SplitTextReveal>
       {intro && (
-        <FadeUp as="p" delay={0.1} className={clsx('mt-6 max-w-[56ch] text-lead text-stone-600', align === 'center' && 'mx-auto')}>
+        <FadeUp as="p" delay={0.1} className={clsx('mt-6 max-w-[56ch] text-lead text-slate-600', align === 'center' && 'mx-auto')}>
           {intro}
         </FadeUp>
       )}

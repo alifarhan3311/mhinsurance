@@ -51,7 +51,7 @@ export default function ServicePage() {
             <SplitTextReveal className="text-title">{SERVICE_PAGE.goodFor}</SplitTextReveal>
             <ul className="mt-6 flex flex-wrap gap-2.5">
               {service.goodFor.map((audience) => (
-                <li key={audience} className="rounded-full bg-bone px-5 py-2.5 text-ink">
+                <li key={audience} className="rounded-full bg-mist px-5 py-2.5 text-ink">
                   {audience}
                 </li>
               ))}
@@ -93,7 +93,7 @@ export default function ServicePage() {
           </section>
 
           {service.partnerDisclosure && (
-            <p className="rounded-card bg-bone p-6 text-sm text-stone-600">
+            <p className="rounded-card bg-mist p-6 text-sm text-slate-600">
               {PARTNER_DISCLOSURE}
             </p>
           )}
@@ -104,7 +104,7 @@ export default function ServicePage() {
             <h2 className="text-heading">{SERVICE_PAGE.railTitle}</h2>
             <PhoneLinks className="mt-4" />
             <EmailLink className="inline-block py-1" />
-            <OfficeHours className="mt-4 border-t border-ink/10 pt-4 text-sm text-stone-600" />
+            <OfficeHours className="mt-4 border-t border-ink/10 pt-4 text-sm text-slate-600" />
             <Button to={quoteTo} className="mt-6 w-full">
               {SERVICE_PAGE.quoteCta}
             </Button>

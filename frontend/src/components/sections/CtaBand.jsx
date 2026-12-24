@@ -9,8 +9,8 @@ export default function CtaBand({ title, intro, quoteTo = HOME.hero.primary.to }
     <Panel className="mb-frame">
       <Container className="flex flex-col gap-10 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-24">
         <div>
-          <SplitTextReveal className="max-w-[12ch] text-hero">{title}</SplitTextReveal>
-          <p className="mt-6 max-w-[52ch] text-lead text-stone-600">{intro}</p>
+          <SplitTextReveal className="max-w-[16ch] text-display">{title}</SplitTextReveal>
+          <p className="mt-6 max-w-[52ch] text-lead text-slate-600">{intro}</p>
         </div>
         <FadeUp className="flex shrink-0 flex-wrap gap-3">
           <MagneticButton>

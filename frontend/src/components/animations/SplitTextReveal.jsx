@@ -20,7 +20,7 @@ const withDot = (text) =>
 /**
  * Reveals a heading line by line from behind a mask.
  * Props: `children` (plain text), `as` (tag), `delay` (seconds).
- * A full stop at the end is shown in amber.
+ * A full stop at the end is shown in mint.
  * Reduced motion: renders the text without movement.
  */
 export default function SplitTextReveal({ as: Tag = 'h2', children, delay = 0, ...props }) {

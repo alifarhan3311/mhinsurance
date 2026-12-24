@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
 import { FormError, SubmitButton } from '../../components/forms/parts.jsx';
 import { PhoneLinks } from '../../components/layout/ContactDetails.jsx';
-import { Button, Container } from '../../components/ui/index.js';
+import { Button, Container, ServiceIcon } from '../../components/ui/index.js';
 import { CONSENT_TEXT } from '../../content/forms.js';
 import { META } from '../../content/pages.js';
 import { QUOTE, getDetailFields } from '../../content/quote.js';
@@ -54,12 +54,13 @@ function toLead(answers) {
   };
 }
 
-/** A link such as /quote?service=pet-insurance adds that service to the answers. */
+/** A link such as /quote?service=pet-insurance answers the first question. */
 function preselect(slug) {
-  const { answers, save, goTo } = useQuote.getState();
-  if (!getService(slug) || answers.services.includes(slug)) return;
-  save({ services: [...answers.services, slug] });
-  goTo('services');
+  const { step, answers, save, goTo } = useQuote.getState();
+  if (!getService(slug)) return;
+  const isNew = !answers.services.includes(slug);
+  if (isNew) save({ services: [...answers.services, slug] });
+  if (isNew || step === 'services') goTo('about');
 }
 
 function QuoteStep({ step, onNext, onBack, isLast, sending, error }) {
@@ -121,7 +122,7 @@ function QuoteSuccess() {
       <h1 ref={headingRef} tabIndex={-1} className="mt-8 text-display outline-none">
         {title}
       </h1>
-      <p className="mt-6 max-w-[48ch] text-lead text-stone-600">{body}</p>
+      <p className="mt-6 max-w-[48ch] text-lead text-slate-600">{body}</p>
       <p className="mt-8 font-medium">{urgent}</p>
       <PhoneLinks className="mt-1 font-medium text-2xl" />
       <Button to={home.to} variant="secondary" size="lg" className="mt-10">
@@ -178,10 +179,10 @@ export default function QuotePage() {
 
   const { title, intro } = QUOTE.steps[step];
   return (
-    <Container className="grid gap-12 pb-section pt-32 lg:grid-cols-[4fr_7fr] lg:gap-24 lg:pt-40">
+    <Container className="grid gap-8 pb-section pt-28 lg:grid-cols-[4fr_7fr] lg:gap-24 lg:pt-36">
       <Seo {...META.quote} />
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <p id="quote-progress" className="text-stone-600">
+        <p id="quote-progress" className="text-slate-600">
           {QUOTE.progress(index + 1, steps.length)}
         </p>
         <div
@@ -193,18 +194,28 @@ export default function QuotePage() {
           className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10"
         >
           <motion.div
-            className="h-full origin-left bg-ink"
+            className="h-full origin-left bg-mint-600"
             initial={false}
             animate={{ scaleX: (index + 1) / steps.length }}
             transition={{ duration: reduced ? 0.01 : 0.4 }}
           />
         </div>
-        <h1 ref={headingRef} tabIndex={-1} className="mt-10 text-title outline-none">
+        <h1 ref={headingRef} tabIndex={-1} className="mt-6 text-title outline-none lg:mt-10">
           {title}
         </h1>
-        <p className="mt-4 max-w-[40ch] text-lead text-stone-600">{intro}</p>
+        <p className="mt-4 max-w-[40ch] text-lead text-slate-600">{intro}</p>
+        {step !== 'services' && (
+          <ul aria-label={QUOTE.chosen} className="mt-5 flex flex-wrap gap-2">
+            {answers.services.map((slug) => (
+              <li key={slug} className="flex items-center gap-2 rounded-full bg-mist px-4 py-2 text-sm font-medium">
+                <ServiceIcon slug={slug} className="size-4" />
+                {getService(slug).name}
+              </li>
+            ))}
+          </ul>
+        )}
         {answers.firstName && (
-          <p className="mt-6 text-sm text-stone-600">
+          <p className="mt-6 text-sm text-slate-600">
             {!moved && <>{QUOTE.resumed} </>}
             <button
               type="button"

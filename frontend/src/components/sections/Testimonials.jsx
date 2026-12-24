@@ -33,10 +33,10 @@ export default function Testimonials() {
       >
         {PLACEHOLDER_TESTIMONIALS.map(({ id, quote, name, detail }) => (
           <li key={id} className={reduced ? undefined : 'w-[--slide] shrink-0 px-1.5'}>
-            <figure className="flex h-full flex-col rounded-panel bg-bone p-8 lg:p-12">
+            <figure className="flex h-full flex-col rounded-panel bg-mist p-8 lg:p-12">
               {TODO_REPLACE && <Badge className="mb-6 self-start">{PLACEHOLDER_TESTIMONIAL_LABEL}</Badge>}
               <blockquote className="text-2xl font-medium leading-snug lg:text-3xl">{quote}</blockquote>
-              <figcaption className="mt-auto pt-8 text-stone-600">
+              <figcaption className="mt-auto pt-8 text-slate-600">
                 <span className="font-medium text-ink">{name}</span>
                 <br />
                 {detail}

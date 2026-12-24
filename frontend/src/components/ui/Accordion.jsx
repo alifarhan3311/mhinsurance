@@ -35,7 +35,7 @@ function AccordionItem({ title, children, headingLevel: Heading }) {
         )}
       >
         <div className="overflow-hidden">
-          <div className="max-w-[65ch] pb-6 text-stone-600">{children}</div>
+          <div className="max-w-[65ch] pb-6 text-slate-600">{children}</div>
         </div>
       </div>
     </div>

@@ -28,7 +28,7 @@ export default function AboutPage() {
       <Container as="section" className="grid gap-16 py-section lg:grid-cols-[7fr_5fr] lg:gap-24">
         <div>
           <SectionHeading title={ABOUT.whoTitle} />
-          <FadeUp className="mt-6 max-w-[60ch] space-y-5 text-lead text-stone-600">
+          <FadeUp className="mt-6 max-w-[60ch] space-y-5 text-lead text-slate-600">
             {ABOUT.who.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -36,7 +36,7 @@ export default function AboutPage() {
         </div>
         <FadeUp className="border-l-2 border-ink pl-6 lg:mt-24 lg:pl-8">
           <h2 className="text-heading">{ABOUT.networkTitle}</h2>
-          <p className="mt-4 text-stone-600">{ABOUT.network}</p>
+          <p className="mt-4 text-slate-600">{ABOUT.network}</p>
         </FadeUp>
       </Container>
 
@@ -53,7 +53,7 @@ export default function AboutPage() {
               {ABOUT.approach.map(({ title, body }) => (
                 <li key={title} className="border-t border-ink/20 py-6">
                   <h3 className="text-heading">{title}</h3>
-                  <p className="mt-2 max-w-[52ch] text-stone-600">{body}</p>
+                  <p className="mt-2 max-w-[52ch] text-slate-600">{body}</p>
                 </li>
               ))}
             </ol>
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </div>
         <div>
           <SectionHeading title={ABOUT.areaTitle} />
-          <p className="mt-6 max-w-[52ch] text-lead text-stone-600">{ABOUT.area}</p>
+          <p className="mt-6 max-w-[52ch] text-lead text-slate-600">{ABOUT.area}</p>
         </div>
       </Container>
 

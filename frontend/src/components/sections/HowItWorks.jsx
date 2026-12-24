@@ -7,9 +7,9 @@ import { Container, SectionHeading } from '../ui/index.js';
 
 // Each step is taller than the one before. On phones, each one reaches further out instead.
 const STAIRS = [
-  'ml-[24%] bg-bone lg:h-[52%]',
-  'ml-[16%] bg-bone-300 lg:h-[68%]',
-  'ml-[8%] bg-amber lg:h-[84%]',
+  'ml-[24%] bg-mist lg:h-[52%]',
+  'ml-[16%] bg-mist-300 lg:h-[68%]',
+  'ml-[8%] bg-mint lg:h-[84%]',
   'ml-0 bg-ink text-white lg:h-full',
 ];
 
@@ -41,7 +41,7 @@ export default function HowItWorks() {
             </span>
             <div className="mt-6 lg:mt-auto">
               <h3 className="text-heading">{step.title}</h3>
-              <p className={clsx('mt-3', index === 3 ? 'text-white/85' : index === 0 ? 'text-stone-600' : 'text-ink')}>
+              <p className={clsx('mt-3', index === 3 ? 'text-white/85' : index === 0 ? 'text-slate-600' : 'text-ink')}>
                 {step.body}
               </p>
             </div>

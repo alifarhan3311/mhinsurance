@@ -7,23 +7,25 @@ export const HOME = {
     primary: { label: 'Get a Free Quote', to: '/quote' },
     secondary: { label: 'Book a Consultation', to: '/contact#book' },
     licence: 'Licensed in Ontario. Part of Experior Financial Group.',
-    choose: 'Choose what to protect',
+    ask: 'What do you need covered?',
+    unsure: 'Not sure yet?',
+    show: 'Show photo:',
     pause: 'Pause the slideshow',
     play: 'Play the slideshow',
     // `image` is a key in content/heroImages.js.
     scenes: [
-      { image: 'home', word: 'home', label: 'Home', service: 'home-insurance' },
-      { image: 'drive', word: 'drive', label: 'Auto', service: 'auto-insurance' },
-      { image: 'family', word: 'family', label: 'Life', service: 'term-life-insurance' },
-      { image: 'business', word: 'business', label: 'Business', service: 'business-insurance' },
-      { image: 'pets', word: 'pets', label: 'Pets', service: 'pet-insurance' },
+      { image: 'home', word: 'home' },
+      { image: 'drive', word: 'drive' },
+      { image: 'family', word: 'family' },
+      { image: 'business', word: 'business' },
+      { image: 'pets', word: 'pets' },
     ],
   },
   hub: {
     title: 'Everything you count on, under one shield.',
     intro: 'Pick a type of insurance to see who it suits and what it covers.',
     all: { label: 'See all 11 services', to: '/services' },
-    // Clockwise from the top.
+    // Clockwise from the top. The same eight are the quick choices in the opening.
     tiles: [
       { label: 'Home', service: 'home-insurance' },
       { label: 'Auto', service: 'auto-insurance' },
@@ -34,12 +36,6 @@ export const HOME = {
       { label: 'Disability', service: 'disability-insurance' },
       { label: 'Health', service: 'health-insurance' },
     ],
-    bundleTitle: 'Bring it all to one office.',
-    before: '11 phone calls',
-    from: 11,
-    unit: 'call',
-    bundleNote: 'Eleven types of insurance, one conversation',
-    bundleCta: { label: 'Get a Free Quote', to: '/quote' },
   },
   deck: {
     title: 'Eleven ways to be covered.',

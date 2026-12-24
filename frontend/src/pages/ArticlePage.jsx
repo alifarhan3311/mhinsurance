@@ -53,7 +53,7 @@ function ShareLinks({ article }) {
       >
         {copy}
       </button>
-      <span role="status" className="text-sm text-stone-600">
+      <span role="status" className="text-sm text-slate-600">
         {copied && RESOURCES.copied}
       </span>
     </div>
@@ -102,7 +102,7 @@ export default function ArticlePage() {
             {RESOURCES.back}
           </Link>
           <h1 className="mt-8 max-w-[20ch] text-display">{article.title}</h1>
-          <p className="mt-6 text-stone-600">
+          <p className="mt-6 text-slate-600">
             {article.category}, {formatDate(article.publishedAt)},{' '}
             {RESOURCES.minutes(readingMinutes(article.body))}
           </p>
@@ -115,12 +115,12 @@ export default function ArticlePage() {
         <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_20rem] lg:gap-24 lg:py-24">
           <div>
             <Markdown>{article.body}</Markdown>
-            <p className="mt-12 max-w-[68ch] text-sm text-stone-600">{RESOURCES.disclaimer}</p>
+            <p className="mt-12 max-w-[68ch] text-sm text-slate-600">{RESOURCES.disclaimer}</p>
             <ShareLinks article={article} />
           </div>
           <Card as="aside" tone="brand" className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="text-heading">{RESOURCES.ctaTitle}</h2>
-            <p className="mt-3 text-stone-600">{RESOURCES.ctaBody}</p>
+            <p className="mt-3 text-slate-600">{RESOURCES.ctaBody}</p>
             <Button to={RESOURCES.ctaTo} className="mt-6">
               {RESOURCES.ctaLabel}
             </Button>

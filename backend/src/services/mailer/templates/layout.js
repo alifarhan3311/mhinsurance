@@ -30,7 +30,7 @@ export function buildEmail({ heading, paragraphs = [], rows = [], footer = true 
 
   const html = `<!doctype html>
 <html lang="en-CA">
-<body style="margin:0;padding:24px;background:#EFEEE8;color:#14120E;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5">
+<body style="margin:0;padding:24px;background:#EAF1F7;color:#0C2A4A;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5">
 <div style="max-width:600px;margin:0 auto;padding:32px;background:#ffffff;border:1px solid #e4e2de;border-radius:16px">
 <p style="margin:0 0 24px;font-family:Georgia,serif;font-size:20px;font-weight:bold">${escapeHtml(COMPANY.name)}</p>
 <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;line-height:1.25;font-weight:normal">${escapeHtml(heading)}</h1>
@@ -40,17 +40,17 @@ ${
     ? `<table role="presentation" style="width:100%;border-collapse:collapse">${filled
         .map(
           ([label, value]) =>
-            `<tr><td style="padding:8px 16px 8px 0;border-top:1px solid #e4e2de;color:#5E5A51;vertical-align:top;width:35%">${escapeHtml(label)}</td><td style="padding:8px 0;border-top:1px solid #e4e2de;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`,
+            `<tr><td style="padding:8px 16px 8px 0;border-top:1px solid #e4e2de;color:#4B5D70;vertical-align:top;width:35%">${escapeHtml(label)}</td><td style="padding:8px 0;border-top:1px solid #e4e2de;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`,
         )
         .join('')}</table>`
     : ''
 }
 ${
   footer
-    ? `<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e4e2de;color:#5E5A51;font-size:14px">${COMPANY.phones
+    ? `<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e4e2de;color:#4B5D70;font-size:14px">${COMPANY.phones
         .map(
           ({ label, display, tel }) =>
-            `${label}: <a href="tel:${tel}" style="color:#14120E">${display}</a>`,
+            `${label}: <a href="tel:${tel}" style="color:#0C2A4A">${display}</a>`,
         )
         .join('<br>')}<br><br>${hours.map(escapeHtml).join('<br>')}<br><br>${escapeHtml(COMPANY.address)}</p>`
     : ''

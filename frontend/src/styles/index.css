@@ -41,7 +41,7 @@
   }
 
   .on-ink :focus-visible {
-    @apply outline-amber;
+    @apply outline-mint;
   }
 
   .on-ink .off-ink :focus-visible {

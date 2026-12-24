@@ -17,7 +17,7 @@ export default function TeamSection() {
             )}
             <h3 className="text-heading">{name}</h3>
             <p className="text-ink">{role}</p>
-            <p className="mt-3 text-stone-600">{bio}</p>
+            <p className="mt-3 text-slate-600">{bio}</p>
           </Card>
         ))}
       </ul>
