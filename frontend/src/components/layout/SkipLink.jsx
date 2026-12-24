@@ -8,7 +8,7 @@ export default function SkipLink() {
         event.preventDefault();
         document.getElementById('main')?.focus();
       }}
-      className="sr-only z-50 rounded-control bg-ink px-5 py-3 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      className="sr-only z-50 rounded-control bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
     >
       {UI.skipToContent}
     </a>

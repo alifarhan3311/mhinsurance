@@ -21,7 +21,7 @@ export default function Testimonials() {
   const [swiper, setSwiper] = useState(null);
 
   return (
-    <section className="border-t border-ink/10 py-section">
+    <section className="py-section">
       <Container>
         <PlaceholderRibbon />
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -57,12 +57,12 @@ export default function Testimonials() {
         >
           {PLACEHOLDER_TESTIMONIALS.map(({ id, quote, name, detail }) => (
             <SwiperSlide key={id} className="!h-auto">
-              <figure className="flex h-full flex-col rounded-panel border border-ink/10 bg-white p-8 lg:p-12">
+              <figure className="flex h-full flex-col rounded-panel bg-bone p-8 lg:p-12">
                 {TODO_REPLACE && <Badge className="mb-6 self-start">{PLACEHOLDER_TESTIMONIAL_LABEL}</Badge>}
-                <blockquote className="font-display text-2xl leading-snug lg:text-3xl">
+                <blockquote className="font-medium text-2xl leading-snug lg:text-3xl">
                   {quote}
                 </blockquote>
-                <figcaption className="mt-auto pt-8 text-slate-600">
+                <figcaption className="mt-auto pt-8 text-stone-600">
                   <span className="font-medium text-ink">{name}</span>
                   <br />
                   {detail}

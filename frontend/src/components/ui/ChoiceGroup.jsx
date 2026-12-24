@@ -19,16 +19,16 @@ const ChoiceGroup = forwardRef(function ChoiceGroup(
             key={value}
             className={clsx(
               'flex min-h-12 cursor-pointer items-center gap-3 rounded-control border bg-white px-4 py-3 transition-colors',
-              'has-[:checked]:border-brand has-[:checked]:bg-brand-50',
-              'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand',
-              error ? 'border-danger' : 'border-slate-600/80 hover:border-ink',
+              'has-[:checked]:border-ink has-[:checked]:bg-bone',
+              'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
+              error ? 'border-danger' : 'border-stone-600/80 hover:border-ink',
             )}
           >
             <input
               ref={ref}
               type={type}
               value={value}
-              className="size-5 shrink-0 accent-brand outline-none"
+              className="size-5 shrink-0 accent-ink outline-none"
               {...props}
             />
             {label}

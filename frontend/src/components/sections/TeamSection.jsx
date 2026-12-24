@@ -16,8 +16,8 @@ export default function TeamSection() {
               <img src={photo} alt="" className="mb-5 aspect-square w-full rounded-card object-cover" />
             )}
             <h3 className="text-heading">{name}</h3>
-            <p className="text-brand-600">{role}</p>
-            <p className="mt-3 text-slate-600">{bio}</p>
+            <p className="text-ink">{role}</p>
+            <p className="mt-3 text-stone-600">{bio}</p>
           </Card>
         ))}
       </ul>

@@ -22,7 +22,7 @@ function ShareLinks({ article }) {
   const url = absoluteUrl(`/resources/${article.slug}`);
   const encoded = encodeURIComponent(url);
   const { email, facebook, linkedin, copy } = RESOURCES.shareLinks;
-  const style = 'underline underline-offset-4 hover:text-brand';
+  const style = 'underline underline-offset-4 hover:text-ink';
 
   return (
     <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-ink/15 py-5">
@@ -53,7 +53,7 @@ function ShareLinks({ article }) {
       >
         {copy}
       </button>
-      <span role="status" className="text-sm text-slate-600">
+      <span role="status" className="text-sm text-stone-600">
         {copied && RESOURCES.copied}
       </span>
     </div>
@@ -66,7 +66,7 @@ export default function ArticlePage() {
 
   if (loading) {
     return (
-      <Container className="py-24">
+      <Container className="pb-24 pt-36">
         <Seo {...META.resources} noindex />
         <p role="status">{RESOURCES.loading}</p>
       </Container>
@@ -75,7 +75,7 @@ export default function ArticlePage() {
   if (error?.response?.status === 404) return <NotFoundPage />;
   if (error) {
     return (
-      <Container className="py-24" role="alert">
+      <Container className="pb-24 pt-36" role="alert">
         <Seo {...META.resources} noindex />
         <h1 className="text-title">{RESOURCES.loadFailed}</h1>
         <Button variant="secondary" className="mt-6" onClick={reload}>
@@ -97,12 +97,12 @@ export default function ArticlePage() {
         jsonLd={[articleJsonLd(article, image)]}
       />
       <article>
-        <Container className="pt-10">
+        <Container className="pt-32 lg:pt-36">
           <Link to="/resources" className="text-sm underline underline-offset-4">
             {RESOURCES.back}
           </Link>
           <h1 className="mt-8 max-w-[20ch] text-display">{article.title}</h1>
-          <p className="mt-6 text-slate-600">
+          <p className="mt-6 text-stone-600">
             {article.category}, {formatDate(article.publishedAt)},{' '}
             {RESOURCES.minutes(readingMinutes(article.body))}
           </p>
@@ -115,12 +115,12 @@ export default function ArticlePage() {
         <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_20rem] lg:gap-24 lg:py-24">
           <div>
             <Markdown>{article.body}</Markdown>
-            <p className="mt-12 max-w-[68ch] text-sm text-slate-600">{RESOURCES.disclaimer}</p>
+            <p className="mt-12 max-w-[68ch] text-sm text-stone-600">{RESOURCES.disclaimer}</p>
             <ShareLinks article={article} />
           </div>
           <Card as="aside" tone="brand" className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="text-heading">{RESOURCES.ctaTitle}</h2>
-            <p className="mt-3 text-slate-600">{RESOURCES.ctaBody}</p>
+            <p className="mt-3 text-stone-600">{RESOURCES.ctaBody}</p>
             <Button to={RESOURCES.ctaTo} className="mt-6">
               {RESOURCES.ctaLabel}
             </Button>

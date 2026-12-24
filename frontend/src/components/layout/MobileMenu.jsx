@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import clsx from 'clsx';
 import { MAIN_NAV, QUOTE_LINK } from '../../config/nav.js';
 import { UI } from '../../content/ui.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
@@ -9,7 +10,7 @@ import { Button } from '../ui/index.js';
 import { OfficeHours, PhoneLinks } from './ContactDetails.jsx';
 import Wordmark from './Wordmark.jsx';
 
-export default function MobileMenu() {
+export default function MobileMenu({ className }) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
   const location = useLocation();
@@ -35,13 +36,13 @@ export default function MobileMenu() {
   }, [open, lockScroll]);
 
   return (
-    <div className="lg:hidden">
+    <div className="ml-auto lg:hidden">
       <button
         type="button"
         aria-label={UI.openMenu}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="-mr-3 grid size-12 place-items-center rounded-control"
+        className={clsx('-mr-2 grid size-12 place-items-center rounded-full transition-colors', className)}
       >
         <Menu aria-hidden="true" />
       </button>
@@ -50,12 +51,12 @@ export default function MobileMenu() {
         ref={dialogRef}
         aria-label={UI.menu}
         onClose={() => setOpen(false)}
-        className="on-ink m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink text-cream"
+        className="on-ink m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink text-white"
         data-lenis-prevent
       >
         <div className="flex min-h-full flex-col px-gutter pb-8">
           <div className="flex h-header shrink-0 items-center justify-between">
-            <Wordmark />
+            <Wordmark className="!flex-row !gap-2 text-lg" />
             <button
               type="button"
               aria-label={UI.closeMenu}
@@ -74,7 +75,7 @@ export default function MobileMenu() {
                   className="animate-link-in"
                   style={{ animationDelay: `${index * 0.06}s` }}
                 >
-                  <Link to={item.to} className="block py-2 font-display text-5xl tracking-tight">
+                  <Link to={item.to} className="block py-2 font-medium text-5xl tracking-tight">
                     {item.label}
                   </Link>
                 </li>
@@ -82,7 +83,7 @@ export default function MobileMenu() {
             </ul>
           </nav>
 
-          <Button to={QUOTE_LINK.to} variant="inverse" size="lg">
+          <Button to={QUOTE_LINK.to} variant="accent" size="lg" arrow className="self-start">
             {QUOTE_LINK.label}
           </Button>
           <PhoneLinks className="mt-6" />

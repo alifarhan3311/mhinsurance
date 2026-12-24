@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import NewsletterForm from '../components/forms/NewsletterForm.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
-import { ArticleCard, Button, Container, Input, Select } from '../components/ui/index.js';
+import { ArticleCard, Button, Container, Input, Panel, Select } from '../components/ui/index.js';
 import { NEWSLETTER_FORM } from '../content/forms.js';
 import { META } from '../content/pages.js';
 import { RESOURCES } from '../content/resources.js';
@@ -106,12 +106,12 @@ export default function ResourcesPage() {
           )}
         </div>
       </Container>
-      <section className="bg-brand-50 py-20 lg:py-28">
-        <Container className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+      <Panel className="mb-frame">
+        <Container className="py-20 lg:py-28 grid gap-10 lg:grid-cols-2 lg:gap-20">
           <h2 className="max-w-[14ch] text-title">{NEWSLETTER_FORM.title}</h2>
           <NewsletterForm />
         </Container>
-      </section>
+      </Panel>
     </>
   );
 }

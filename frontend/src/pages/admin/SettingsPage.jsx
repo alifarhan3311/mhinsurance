@@ -48,7 +48,7 @@ function SettingsForm({ settings }) {
 
   return (
     <form noValidate onSubmit={save} className="max-w-2xl">
-      {!isAdmin && <p className="mb-5 rounded-control bg-gold/20 px-4 py-3">{text.adminOnly}</p>}
+      {!isAdmin && <p className="mb-5 rounded-control bg-amber/20 px-4 py-3">{text.adminOnly}</p>}
       <fieldset disabled={!isAdmin} className="grid gap-6">
         <Textarea
           label={text.banner}
@@ -60,7 +60,7 @@ function SettingsForm({ settings }) {
         />
         <fieldset className={`${panel} p-5`}>
           <legend className="px-1 font-medium">{text.hours}</legend>
-          <p className="mb-4 text-sm text-slate-600">{text.hoursHint}</p>
+          <p className="mb-4 text-sm text-stone-600">{text.hoursHint}</p>
           {hours.map((row, index) => (
             <div key={index} className="mb-3 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
               <Input
@@ -100,7 +100,7 @@ function SettingsForm({ settings }) {
           <Button type="submit" disabled={state.busy}>
             {state.busy ? common.saving : common.save}
           </Button>
-          <p role="status" className="text-brand-600">
+          <p role="status" className="text-ink">
             {state.saved && common.saved}
           </p>
         </div>

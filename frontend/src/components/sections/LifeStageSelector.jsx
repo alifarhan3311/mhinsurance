@@ -4,15 +4,15 @@ import { HOME } from '../../content/home.js';
 import { LIFE_STAGES } from '../../content/lifeStages.js';
 import { getService } from '../../content/services.js';
 import { StaggerGrid, StaggerItem } from '../animations/index.js';
-import { Container, SectionHeading, ServiceCard } from '../ui/index.js';
+import { Container, Panel, SectionHeading, ServiceCard } from '../ui/index.js';
 
 export default function LifeStageSelector() {
   const { title, prefix, resultsTitle } = HOME.lifeStages;
   const [selected, setSelected] = useState(LIFE_STAGES[0]);
 
   return (
-    <section className="bg-brand-50 py-section">
-      <Container>
+    <Panel>
+      <Container className="py-section">
         <SectionHeading title={title} />
         <fieldset className="mt-10">
           <legend className="mb-4 text-lead">{prefix}</legend>
@@ -21,10 +21,10 @@ export default function LifeStageSelector() {
               <label
                 key={stage.id}
                 className={clsx(
-                  'cursor-pointer rounded-control border px-5 py-3 text-lg transition-colors',
-                  'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-brand',
+                  'cursor-pointer rounded-full border px-5 py-2.5 transition-colors',
+                  'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ink',
                   selected === stage
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-white'
                     : 'border-ink/30 bg-white hover:border-ink',
                 )}
               >
@@ -51,6 +51,6 @@ export default function LifeStageSelector() {
           </StaggerGrid>
         </div>
       </Container>
-    </section>
+    </Panel>
   );
 }

@@ -2,8 +2,8 @@ import clsx from 'clsx';
 
 const TONES = {
   neutral: 'bg-ink/5 text-ink',
-  brand: 'bg-brand-50 text-brand-600',
-  gold: 'bg-gold/20 text-ink',
+  brand: 'bg-bone text-ink',
+  gold: 'bg-amber/20 text-ink',
 };
 
 export default function Badge({ tone = 'neutral', className, ...props }) {

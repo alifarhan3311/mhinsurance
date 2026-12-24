@@ -18,8 +18,8 @@ After replacing the testimonials and logos, set `TODO_REPLACE` to `false` in `_p
 | Item | Now | What is needed | Where to change it |
 |---|---|---|---|
 | Team section | Hidden | Names, roles, short biographies and photos of people who agree to appear | `PLACEHOLDER_TEAM`, then set `SHOW_TEAM` to `true` |
-| Photos | 17 stock photos from Pexels | Photos of the office, advisors and clients who have agreed | `frontend/src/assets/photos/` and `frontend/src/content/images.js` |
-| Logo | The name set in type | A logo as an SVG file | `frontend/src/components/layout/` and `frontend/public/favicon.svg` |
+| Photos | 22 stock photos from Pexels, five of them full-screen on the home page | Photos of the office, advisors and clients who have agreed | `frontend/src/assets/hero/` with `content/heroImages.js`, and `frontend/src/assets/photos/` with `content/images.js` |
+| Logo | The name set in type under a shield icon | A logo as an SVG file | `frontend/src/components/layout/` and `frontend/public/favicon.svg` |
 | Link preview image | A generated card | A branded image, 1200 by 630 pixels | `frontend/public/social-card.jpg` |
 | Starter articles | Six general guides | A licensed advisor's check of the text | Admin panel, Articles |
 

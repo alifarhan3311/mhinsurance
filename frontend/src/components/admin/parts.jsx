@@ -27,12 +27,12 @@ export function Loaded({ request, children }) {
 }
 
 const TAG_TONES = {
-  high: 'bg-gold/25 text-ink',
-  new: 'bg-brand text-white',
-  requested: 'bg-gold/25 text-ink',
-  confirmed: 'bg-brand text-white',
-  published: 'bg-brand-50 text-brand-600',
-  won: 'bg-brand-50 text-brand-600',
+  high: 'bg-amber/25 text-ink',
+  new: 'bg-ink text-white',
+  requested: 'bg-amber/25 text-ink',
+  confirmed: 'bg-ink text-white',
+  published: 'bg-bone text-ink',
+  won: 'bg-bone text-ink',
 };
 
 /** `kind` picks the colour, and `children` is the text. */
@@ -68,5 +68,5 @@ export const toOptions = (labels) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
 
 export const panel = 'rounded-control border border-ink/15 bg-white';
-export const th = 'px-4 py-3 text-left text-sm font-medium text-slate-600';
+export const th = 'px-4 py-3 text-left text-sm font-medium text-stone-600';
 export const td = 'px-4 py-3 align-top';

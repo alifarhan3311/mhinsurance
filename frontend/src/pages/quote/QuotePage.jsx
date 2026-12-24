@@ -104,8 +104,8 @@ function QuoteSuccess() {
   useEffect(() => headingRef.current.focus(), []);
 
   return (
-    <Container className="py-20 lg:py-32">
-      <svg viewBox="0 0 64 64" aria-hidden="true" className="size-20 text-brand">
+    <Container className="pb-20 pt-36 lg:pb-32 lg:pt-44">
+      <svg viewBox="0 0 64 64" aria-hidden="true" className="size-20 text-ink">
         <motion.path
           d="M32 4a28 28 0 1 1 0 56a28 28 0 1 1 0-56M20 33l8.500 8.500L45 24"
           fill="none"
@@ -121,9 +121,9 @@ function QuoteSuccess() {
       <h1 ref={headingRef} tabIndex={-1} className="mt-8 text-display outline-none">
         {title}
       </h1>
-      <p className="mt-6 max-w-[48ch] text-lead text-slate-600">{body}</p>
+      <p className="mt-6 max-w-[48ch] text-lead text-stone-600">{body}</p>
       <p className="mt-8 font-medium">{urgent}</p>
-      <PhoneLinks className="mt-1 font-display text-2xl" />
+      <PhoneLinks className="mt-1 font-medium text-2xl" />
       <Button to={home.to} variant="secondary" size="lg" className="mt-10">
         {home.label}
       </Button>
@@ -178,10 +178,10 @@ export default function QuotePage() {
 
   const { title, intro } = QUOTE.steps[step];
   return (
-    <Container className="grid gap-12 pb-section pt-12 lg:grid-cols-[4fr_7fr] lg:gap-24 lg:pt-20">
+    <Container className="grid gap-12 pb-section pt-32 lg:grid-cols-[4fr_7fr] lg:gap-24 lg:pt-40">
       <Seo {...META.quote} />
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <p id="quote-progress" className="text-slate-600">
+        <p id="quote-progress" className="text-stone-600">
           {QUOTE.progress(index + 1, steps.length)}
         </p>
         <div
@@ -193,7 +193,7 @@ export default function QuotePage() {
           className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10"
         >
           <motion.div
-            className="h-full origin-left bg-brand"
+            className="h-full origin-left bg-ink"
             initial={false}
             animate={{ scaleX: (index + 1) / steps.length }}
             transition={{ duration: reduced ? 0.01 : 0.4 }}
@@ -202,9 +202,9 @@ export default function QuotePage() {
         <h1 ref={headingRef} tabIndex={-1} className="mt-10 text-title outline-none">
           {title}
         </h1>
-        <p className="mt-4 max-w-[40ch] text-lead text-slate-600">{intro}</p>
+        <p className="mt-4 max-w-[40ch] text-lead text-stone-600">{intro}</p>
         {answers.firstName && (
-          <p className="mt-6 text-sm text-slate-600">
+          <p className="mt-6 text-sm text-stone-600">
             {!moved && <>{QUOTE.resumed} </>}
             <button
               type="button"

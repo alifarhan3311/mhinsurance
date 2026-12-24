@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import clsx from 'clsx';
 import { UI } from '../../content/ui.js';
 import SiteRoutes from '../../pages/SiteRoutes.jsx';
 import { useSite } from '../../store/site.js';
@@ -22,10 +23,10 @@ export default function SiteLayout() {
       <PageTransition>
         {(location) => (
           <>
-            <main id="main" tabIndex={-1} className="min-h-dvh pt-header outline-none">
+            <main id="main" tabIndex={-1} className={clsx('min-h-dvh outline-none', banner && 'pt-header')}>
               {banner && (
                 <Container as="aside" aria-label={UI.notice} className="py-2">
-                  <p className="rounded-control bg-gold/20 px-5 py-3">{banner}</p>
+                  <p className="rounded-control bg-amber/20 px-5 py-3">{banner}</p>
                 </Container>
               )}
               <SiteRoutes location={location} />

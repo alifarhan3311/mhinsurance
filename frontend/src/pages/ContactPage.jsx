@@ -9,7 +9,7 @@ import {
 } from '../components/layout/ContactDetails.jsx';
 import OfficeMap from '../components/sections/OfficeMap.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
-import { Container, SectionHeading } from '../components/ui/index.js';
+import { Container, Panel, SectionHeading } from '../components/ui/index.js';
 import { CONTACT } from '../content/contact.js';
 import { BOOKING_FORM, CONTACT_FORM } from '../content/forms.js';
 import { META } from '../content/pages.js';
@@ -49,7 +49,7 @@ export default function ContactPage() {
           </Detail>
           <Detail title={CONTACT.hours}>
             <OfficeHours />
-            <p className="mt-3 text-sm text-slate-600">{CONTACT.outsideHours}</p>
+            <p className="mt-3 text-sm text-stone-600">{CONTACT.outsideHours}</p>
           </Detail>
           <Detail title={CONTACT.social}>
             <InstagramLink />
@@ -57,12 +57,12 @@ export default function ContactPage() {
         </section>
       </Container>
 
-      <section id="book" className="bg-brand-50 py-section">
-        <Container className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+      <Panel id="book">
+        <Container className="grid py-section gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <SectionHeading title={BOOKING_FORM.title} intro={BOOKING_FORM.intro} />
           <BookingForm />
         </Container>
-      </section>
+      </Panel>
 
       <Container className="py-section">
         <OfficeMap />

@@ -8,16 +8,17 @@ export default function SectionHeading({
   eyebrow,
   title,
   intro,
+  align = 'left',
   className,
 }) {
   return (
-    <div className={clsx('max-w-3xl', className)}>
-      {eyebrow && <p className="mb-4 font-medium text-brand-600">{eyebrow}</p>}
+    <div className={clsx(align === 'center' ? 'mx-auto max-w-5xl text-center' : 'max-w-3xl', className)}>
+      {eyebrow && <p className="mb-4 font-medium text-ink">{eyebrow}</p>}
       <SplitTextReveal as={as} className={size === 'display' ? 'text-display' : 'text-title'}>
         {title}
       </SplitTextReveal>
       {intro && (
-        <FadeUp as="p" delay={0.1} className="mt-5 max-w-[60ch] text-lead text-slate-600">
+        <FadeUp as="p" delay={0.1} className={clsx('mt-6 max-w-[56ch] text-lead text-stone-600', align === 'center' && 'mx-auto')}>
           {intro}
         </FadeUp>
       )}

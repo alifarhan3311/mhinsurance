@@ -15,12 +15,12 @@ import { Seo } from '../../lib/seo.jsx';
 const SWATCHES = [
   ['ink', 'bg-ink'],
   ['ink-500', 'bg-ink-500'],
-  ['brand', 'bg-brand'],
-  ['brand-400', 'bg-brand-400'],
-  ['brand-50', 'bg-brand-50'],
-  ['gold', 'bg-gold'],
-  ['cream-100', 'bg-cream-100'],
-  ['slate-600', 'bg-slate-600'],
+  ['brand', 'bg-ink'],
+  ['brand-400', 'bg-ink'],
+  ['brand-50', 'bg-bone'],
+  ['gold', 'bg-amber'],
+  ['cream-100', 'bg-bone'],
+  ['stone-600', 'bg-stone-600'],
 ];
 
 const serviceOptions = SERVICES.map(({ slug, name }) => ({ value: slug, label: name }));

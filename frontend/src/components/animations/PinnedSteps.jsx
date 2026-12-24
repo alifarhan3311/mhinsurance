@@ -32,21 +32,21 @@ export default function PinnedSteps({ aside, steps }) {
             key={step.title}
             className={clsx(
               'grid grid-cols-[3.5rem_1fr] border-t py-10 transition-colors duration-500 sm:grid-cols-[7rem_1fr] lg:min-h-72 lg:py-12',
-              active === index ? 'border-brand' : 'border-ink/15',
+              active === index ? 'border-ink' : 'border-ink/15',
             )}
           >
             <span
               aria-hidden="true"
               className={clsx(
-                'font-display text-title tabular-nums transition-colors duration-500',
-                active === index ? 'text-brand' : 'text-slate-600',
+                'font-medium text-title tabular-nums transition-colors duration-500',
+                active === index ? 'text-ink' : 'text-stone-600',
               )}
             >
               {index + 1}
             </span>
             <div>
               <h3 className="text-heading">{step.title}</h3>
-              <p className="mt-3 max-w-[48ch] text-slate-600">{step.body}</p>
+              <p className="mt-3 max-w-[48ch] text-stone-600">{step.body}</p>
             </div>
           </li>
         ))}

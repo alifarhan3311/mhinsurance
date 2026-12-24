@@ -67,7 +67,7 @@ function CoverField({ value, onChange }) {
           onChange={upload}
           className="w-full text-sm file:mr-3 file:min-h-10 file:rounded-lg file:border file:border-solid file:border-ink/30 file:bg-white file:px-4"
         />
-        <span className="text-sm text-slate-600">
+        <span className="text-sm text-stone-600">
           {state.uploading ? text.uploading : text.coverHint}
         </span>
       </label>
@@ -163,7 +163,7 @@ function Editor({ article }) {
                 onClick={() => setPreview(isPreview)}
                 className={clsx(
                   'border-b-2 py-1',
-                  preview === isPreview ? 'border-brand' : 'border-transparent text-slate-600',
+                  preview === isPreview ? 'border-ink' : 'border-transparent text-stone-600',
                 )}
               >
                 {isPreview ? text.preview : text.write}
@@ -190,7 +190,7 @@ function Editor({ article }) {
           <Button type="submit" disabled={state.busy}>
             {state.busy ? common.saving : common.save}
           </Button>
-          <p role="status" className="text-sm text-brand-600 empty:hidden">
+          <p role="status" className="text-sm text-ink empty:hidden">
             {state.saved && common.saved}
           </p>
           <FormError>{state.error}</FormError>

@@ -42,12 +42,12 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-cream-100 p-5">
+    <main className="grid min-h-dvh place-items-center bg-bone p-5">
       <Seo title={pages.login} noindex />
       <div className="w-full max-w-sm">
         <Wordmark />
         <h1 className="mt-8 text-3xl">{pages.login}</h1>
-        <p className="mt-1 text-slate-600">{login.intro}</p>
+        <p className="mt-1 text-stone-600">{login.intro}</p>
         <form noValidate onSubmit={onSubmit} className="mt-6 grid gap-5">
           <Input label={login.email} name="email" type="email" autoComplete="username" />
           <Input
