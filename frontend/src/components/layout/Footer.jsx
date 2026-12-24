@@ -40,7 +40,7 @@ const serviceLinks = SERVICES.map(({ name, slug }) => ({ label: name, to: `/serv
 export default function Footer() {
   return (
     <Panel as="footer" tone="ink" className="mb-24 text-white/85 md:mb-frame">
-      <Container className="pb-8 pt-20 lg:pt-28">
+      <Container className="pt-20 lg:pt-28">
         <p className="max-w-[24ch] text-title font-medium text-white">{COMPANY.tagline}</p>
 
         <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-[1.3fr_1.2fr_0.7fr_1.3fr]">
@@ -80,6 +80,12 @@ export default function Footer() {
           </ul>
         </div>
       </Container>
+      <p
+        aria-hidden="true"
+        className="-mb-[0.13em] mt-6 select-none whitespace-nowrap text-center text-[16.6vw] font-medium leading-[0.8] tracking-[-0.065em] text-white"
+      >
+        {COMPANY.name}
+      </p>
     </Panel>
   );
 }

@@ -23,7 +23,7 @@ export default function CareersPage() {
   return (
     <>
       <Seo {...META.careers} />
-      <PageHero title={CAREERS.title} intro={CAREERS.intro} />
+      <PageHero title={CAREERS.title} intro={CAREERS.intro} photo="laptop-help" />
       <Container className="grid gap-12 pb-section lg:grid-cols-2 lg:gap-20">
         <Photo
           name={CAREERS.photo}

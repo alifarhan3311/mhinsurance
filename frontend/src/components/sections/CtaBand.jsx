@@ -7,10 +7,12 @@ export default function CtaBand({ title, intro, quoteTo = HOME.hero.primary.to }
   const { primary, secondary } = HOME.hero;
   return (
     <Panel className="mb-frame">
-      <Container className="flex flex-col items-center py-20 text-center lg:py-32">
-        <SplitTextReveal className="max-w-[18ch] text-display">{title}</SplitTextReveal>
-        <p className="mt-6 max-w-[52ch] text-lead text-stone-600">{intro}</p>
-        <FadeUp className="mt-10 flex flex-wrap justify-center gap-3">
+      <Container className="flex flex-col gap-10 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-24">
+        <div>
+          <SplitTextReveal className="max-w-[12ch] text-hero">{title}</SplitTextReveal>
+          <p className="mt-6 max-w-[52ch] text-lead text-stone-600">{intro}</p>
+        </div>
+        <FadeUp className="flex shrink-0 flex-wrap gap-3">
           <MagneticButton>
             <Button to={quoteTo} size="lg" variant="accent" arrow>
               {primary.label}

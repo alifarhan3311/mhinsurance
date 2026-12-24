@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <Seo {...META.about} jsonLd={[agencyJsonLd()]} />
-      <PageHero title={ABOUT.title} intro={ABOUT.mission} />
+      <PageHero title={ABOUT.title} intro={ABOUT.mission} photo="mother-daughter" />
       <Container>
         <ParallaxImage
           name={ABOUT.photo}

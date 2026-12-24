@@ -4,7 +4,6 @@ import {
   MagneticButton,
   MarqueeCarriers,
   ParallaxImage,
-  PinnedSteps,
   SplitTextReveal,
   StaggerGrid,
   StaggerItem,
@@ -62,14 +61,6 @@ export default function MotionPage() {
       <Demo name="ParallaxImage">
         <Container>
           <ParallaxImage name="family-park" className="h-[32rem] rounded-panel" />
-        </Container>
-      </Demo>
-      <Demo name="PinnedSteps">
-        <Container>
-          <PinnedSteps
-            aside={<p className="text-title">{HOME.how.title}</p>}
-            steps={HOME.how.steps}
-          />
         </Container>
       </Demo>
       <Demo name="CounterUp">

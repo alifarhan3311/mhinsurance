@@ -29,7 +29,7 @@ export default function ContactPage() {
   return (
     <>
       <Seo {...META.contact} jsonLd={[agencyJsonLd()]} />
-      <PageHero title={CONTACT.title} intro={CONTACT.intro} />
+      <PageHero title={CONTACT.title} intro={CONTACT.intro} photo="senior-talk" />
 
       <Container className="grid gap-16 pb-section lg:grid-cols-[7fr_5fr] lg:gap-24">
         <section>

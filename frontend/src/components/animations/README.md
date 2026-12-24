@@ -8,7 +8,6 @@ See them all at `/dev/motion` while `npm run dev` is running.
 | `FadeUp` | `as`, `delay` | Shown in place |
 | `StaggerGrid` + `StaggerItem` | `as` | Shown in place |
 | `ParallaxImage` | `name`, `sizes`, `priority`, `className` | Still photo |
-| `PinnedSteps` | `aside`, `steps` | Same, since it only uses sticky positioning |
 | `CounterUp` | `value` | Final number |
 | `MagneticButton` | `children`, `className` | Button stays still |
 | `MarqueeCarriers` | `items`, `renderItem`, `pauseLabel`, `playLabel` | Still, wrapped row |

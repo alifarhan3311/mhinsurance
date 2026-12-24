@@ -26,7 +26,7 @@ export default function ServicesPage() {
   return (
     <>
       <Seo {...META.services} />
-      <PageHero title={SERVICES_PAGE.title} intro={SERVICES_PAGE.intro} />
+      <PageHero title={SERVICES_PAGE.title} intro={SERVICES_PAGE.intro} photo="family-kitchen" />
       <Container className="pb-section">
         <div className="flex flex-col gap-6 border-t border-ink/15 pt-8 lg:flex-row lg:items-end lg:justify-between">
           <div
