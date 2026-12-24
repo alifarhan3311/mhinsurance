@@ -8,7 +8,7 @@ export default function ArticleCard({ article, headingLevel: Heading = 'h3' }) {
     <article className="group relative">
       <ArticleCover
         article={article}
-        sizes="(min-width: 1024px) 30vw, 100vw"
+        sizes="(min-width: 1024px) 30vw, calc(100vw - 2.5rem)"
         className="aspect-[3/2] overflow-hidden rounded-card"
       />
       <p className="mt-5 text-sm text-slate-600">

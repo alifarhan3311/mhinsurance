@@ -1,8 +1,8 @@
-import { Suspense, lazy } from 'react';
+import { lazy } from 'react';
 import { HOME } from '../../content/home.js';
 import { FadeUp, SplitTextReveal } from '../animations/index.js';
 import { PhoneLinks } from '../layout/ContactDetails.jsx';
-import { Container } from '../ui/index.js';
+import { Container, LoadWhenNear } from '../ui/index.js';
 
 // Loaded separately because it brings in the form and validation libraries.
 const CallbackForm = lazy(() => import('../forms/CallbackForm.jsx'));
@@ -18,9 +18,9 @@ export default function FinalCta() {
           <PhoneLinks className="mt-8 font-display text-3xl lg:text-4xl" />
         </div>
         <FadeUp className="off-ink self-end rounded-panel bg-cream p-6 sm:p-9">
-          <Suspense fallback={<div className="min-h-[30rem]" />}>
+          <LoadWhenNear fallback={<div className="min-h-[30rem]" />}>
             <CallbackForm />
-          </Suspense>
+          </LoadWhenNear>
         </FadeUp>
       </Container>
     </section>

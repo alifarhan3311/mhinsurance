@@ -44,7 +44,7 @@ export default function AboutPage() {
         <Container className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <ParallaxImage
             name={ABOUT.approachPhoto}
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            sizes="(min-width: 1024px) 40vw, calc(100vw - 2.5rem)"
             className="aspect-[4/3] rounded-panel lg:aspect-[4/5]"
           />
           <div className="self-center">

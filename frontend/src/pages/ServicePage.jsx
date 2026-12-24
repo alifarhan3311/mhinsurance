@@ -45,7 +45,7 @@ export default function ServicePage() {
         <Photo
           name={photo}
           priority
-          sizes="(min-width: 1024px) 42vw, 100vw"
+          sizes="(min-width: 1024px) 42vw, calc(100vw - 2.5rem)"
           className="aspect-[4/3] overflow-hidden rounded-panel lg:aspect-[5/6] lg:max-h-[38rem] lg:w-full"
         />
       </Container>

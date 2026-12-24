@@ -28,7 +28,7 @@ export default function CareersPage() {
         <Photo
           name={CAREERS.photo}
           priority
-          sizes="(min-width: 1024px) 45vw, 100vw"
+          sizes="(min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
           className="aspect-[4/3] self-start overflow-hidden rounded-panel"
         />
         <section>

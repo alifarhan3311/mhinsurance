@@ -20,7 +20,7 @@ export default function WhyUs() {
           <SectionHeading title={title} />
           <ParallaxImage
             name={photo}
-            sizes="(min-width: 1024px) 55vw, 100vw"
+            sizes="(min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
             className="aspect-[16/9] rounded-panel"
           />
         </div>

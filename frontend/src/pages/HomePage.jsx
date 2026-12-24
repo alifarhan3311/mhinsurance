@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { lazy } from 'react';
 import FinalCta from '../components/sections/FinalCta.jsx';
 import Hero from '../components/sections/Hero.jsx';
 import HowItWorks from '../components/sections/HowItWorks.jsx';
@@ -8,6 +8,7 @@ import ServicesTabs from '../components/sections/ServicesTabs.jsx';
 import StatsBand from '../components/sections/StatsBand.jsx';
 import TrustStrip from '../components/sections/TrustStrip.jsx';
 import WhyUs from '../components/sections/WhyUs.jsx';
+import { LoadWhenNear } from '../components/ui/index.js';
 import { META } from '../content/pages.js';
 import { agencyJsonLd } from '../lib/jsonLd.js';
 import { Seo } from '../lib/seo.jsx';
@@ -26,9 +27,9 @@ export default function HomePage() {
       <HowItWorks />
       <LifeStageSelector />
       <StatsBand />
-      <Suspense fallback={<div className="min-h-[40rem]" />}>
+      <LoadWhenNear fallback={<div className="min-h-[40rem]" />}>
         <Testimonials />
-      </Suspense>
+      </LoadWhenNear>
       <ResourcesTeaser />
       <FinalCta />
     </>

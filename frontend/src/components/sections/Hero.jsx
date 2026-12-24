@@ -36,7 +36,7 @@ export default function Hero() {
         <ParallaxImage
           name={photo}
           priority
-          sizes="(min-width: 1024px) 42vw, 100vw"
+          sizes="(min-width: 1024px) 42vw, calc(100vw - 2.5rem)"
           className="aspect-[4/5] rounded-panel lg:aspect-auto lg:h-full lg:min-h-[36rem] lg:rounded-r-none"
         />
         <div className="absolute inset-x-4 bottom-4 rounded-card border border-white/50 bg-cream/85 p-5 backdrop-blur-md sm:right-auto sm:w-80 lg:bottom-10 xl:-left-16">

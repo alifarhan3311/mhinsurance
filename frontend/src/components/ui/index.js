@@ -7,6 +7,7 @@ export { default as Container } from './Container.jsx';
 export { default as Input } from './Input.jsx';
 export { default as SectionHeading } from './SectionHeading.jsx';
 export { default as Select } from './Select.jsx';
+export { default as LoadWhenNear } from './LoadWhenNear.jsx';
 export { default as Photo } from './Photo.jsx';
 export { default as PlaceholderRibbon } from './PlaceholderRibbon.jsx';
 export { default as ServiceIcon } from './ServiceIcon.jsx';
